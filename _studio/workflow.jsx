@@ -241,13 +241,13 @@ const workflowStudio = (() => {
     return change({备注:encode({...read(plan),[field]:value})})
   }
   const contentOf=cue=>cue.field==='idea'?cue.label+'。'+cue.text:cue.text
-  function Cue({item,marks,seek,plan,change,origin}){
+  function Cue({kit,item,marks,seek,plan,change,origin}){
     const {field,label,text}=item,value=contentOf(item)
     const current=read(plan)[field]
     const lines=current.split('\n'), chosen=lines.includes(value)
-    const toggle=()=>update(plan,field,chosen?lines.filter(x=>x!==value).join('\n'):[current,value].filter(Boolean).join('\n'),change)
+    const toggle=()=>kit.setCue(field,chosen?lines.filter(x=>x!==value).join('\n'):[current,value].filter(Boolean).join('\n'))
     const points=marks.filter(part=>item.marks?.includes(part.元素))
-    return <article className="cue">
+    return <article className="cue" data-tone={field} {...kit.start({kind:"cue",name:field,value})}>
       <div className="item">
         <div><strong>{label}</strong>{origin&&<small>{origin}</small>}</div>
         <button type="button" className="choose" onClick={toggle} aria-pressed={chosen} aria-label={(chosen?'移除':'加入')+label} title={chosen?'从方案移除':'加入方案'}>{chosen?<Wt/>:<Se/>}</button>
@@ -256,7 +256,8 @@ const workflowStudio = (() => {
       {points.length>0&&<div className="points">{points.map(part=><button key={part.id} className="time" onClick={()=>seek(part)} title={part.拆解}><eu/>{L0(part.时间秒)} {part.元素}</button>)}</div>}
     </article>
   }
-  function Library({data,entry,plan,marks,seek,change,tab,setTab,children}){
+  function Library({kit,data,entry,plan,marks,seek,change,tab,setTab,children}){
+    const [visual,showVisual]=H.useState(true)
     const [all,setAll]=H.useState(false)
     const [query,setQuery]=H.useState('')
     H.useEffect(()=>{ setAll(false);setQuery('') },[entry.id,plan.方案编号])
@@ -269,13 +270,15 @@ const workflowStudio = (() => {
     }
     const found=items.filter(({row,item})=>!all||[row.名字,row.视频类型,item.label,item.text].join(' ').toLowerCase().includes(query.trim().toLowerCase()))
     const basics=found.filter(({item})=>item.field!=='idea'), advanced=found.filter(({item})=>item.field==='idea')
-    const render=({item,row})=><Cue key={row.id+'-'+item.label} item={item} origin={all?Ne(primary(data,row)):''} marks={entry.id===row.id?marks:[]} seek={seek} change={change} plan={plan}/>
+    const render=({item,row})=><Cue kit={kit} key={row.id+'-'+item.label} item={item} origin={all?Ne(primary(data,row)):''} marks={entry.id===row.id?marks:[]} seek={seek} change={change} plan={plan}/>
     return <>
       <div className="seg panes">
-        <button aria-pressed={!tab} onClick={()=>setTab(false)}>Workflow 元素</button>
+        <button aria-pressed={!tab&&visual} onClick={()=>{setTab(false);showVisual(true)}}>画面积木</button>
+        <button aria-pressed={!tab&&!visual} onClick={()=>{setTab(false);showVisual(false)}}>Workflow 元素</button>
         <button aria-pressed={tab} onClick={()=>setTab(true)}>画面标注 · {data.parts.length}</button>
       </div>
-      {tab?children:<>
+      <button className="kit-jump" onClick={()=>document.querySelector('.assembly')?.scrollIntoView({block:'start'})}>查看组合 · {kit.names.filter(name=>kit.values(name).length).length} 块 ↓</button>
+      {tab?children:visual?<Shelf key={plan.主视频?.[0]} kit={kit} plan={plan} entry={entry}/>:<>
         <div className="scope">
           <button aria-pressed={!all} onClick={()=>setAll(false)}>当前 Workflow</button>
           <button aria-pressed={all} onClick={()=>setAll(true)}>全部 Workflow</button>
@@ -289,36 +292,288 @@ const workflowStudio = (() => {
       </>}
     </>
   }
-  function Editor({plan,clip,change,children}){
+  // Layout is local to a draft. Content still uses the original plan + Notion fields.
+  const coreKeys=['背景','人物','产品','动作','道具','镜头']
+  const scripts={benefit:'产品卖点与功能',sound:'背景音效',idea:'创意与梗'}
+  const glyphs={
+    背景:'M3 5h18v14H3z M3 16l6-6 5 5 3-3 4 4 M16 8h.1',
+    人物:'M5 21v-2a7 6 0 0 1 14 0v2 M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0',
+    产品:'M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5',
+    动作:'M13 2L4 14h7l-1 8 10-13h-8z',
+    道具:'M3 7h18v13H3z M8 7V4h8v3 M3 12h18 M9 12v2h6v-2',
+    镜头:'M3 6h12v12H3z M15 10l6-3v10l-6-3',
+    sound:'M3 10v4 M7 6v12 M11 3v18 M15 8v8 M19 5v14 M22 10v4',
+    idea:'M8 17c0-4-3-4-3-8a7 7 0 1 1 14 0c0 4-3 4-3 8z M10 21h4',
+    benefit:'M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z',
+    undo:'M4 5v7h7 M4 12a8 8 0 1 1 3 7',
+    next:'M5 12h14m-6-6 6 6-6 6', back:'M19 12H5m6-6-6 6 6 6',
+    kit:'M4 8h16v12H4z M7 8V4h3v4m4 0V4h3v4'
+  }
+  const theme=name=>glyphs[name]?name:/人物|服装|表情|宠物|观众|头饰/.test(name)?'人物':/镜头|特写|画面|内容|字幕/.test(name)?'镜头':/照明|光线|光源|色调/.test(name)?'背景':/道具|食物|杯具|饮品|厨具/.test(name)?'道具':/动作|效果/.test(name)?'动作':'kit'
+  function SymbolIcon({name}){
+    return <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={glyphs[theme(name)]}/></svg>
+  }
+  const draftKey=plan=>'pv-layout-v1:'+(plan.方案编号||plan.id||'')
+  function layoutFor(plan) {
+    try {
+      const order=JSON.parse(localStorage.getItem(draftKey(plan)))
+      if(Array.isArray(order))return order
+    } catch {}
+    return []
+  }
+  function duplicateKey(plan) {
+    const id=crypto.randomUUID()
+    const layout=layoutFor(plan)
+    if(layout.length){
+      try{localStorage.setItem(draftKey({方案编号:id}),JSON.stringify(layout))}catch{}
+    }
+    return id
+  }
+  function moveItem(items,from,to){
+    const copy=items.slice()
+    copy.splice(to,0,...copy.splice(from,1))
+    return copy
+  }
+  const sourceMark=mark=>({kind:'mark',id:mark.id,name:mark.类别==='场景'?'背景':mark.类别,value:mark.元素})
+  function useKit(plan,clip,data,change){
+    const id=draftKey(plan),path=clip?.视频地址
+    const [state,setState]=H.useState({})
+    const [drag,setDrag]=H.useState(null)
+    const hand=H.useRef(null)
+    const [history,setHistory]=H.useState([])
+    const [message,report]=H.useState('')
+    const [editor,edit]=H.useState(null)
+    H.useEffect(()=>{setHistory([]);edit(null);report('');setDrag(null);hand.current=null},[id,path])
     const fields=read(plan)
-    const field=(key,label,placeholder,rows=2)=><label>{label}
-      <textarea rows={rows} aria-label={label} placeholder={placeholder} value={fields[key]} onChange={e=>update(plan,key,e.target.value,change)}/>
-    </label>
-    return <>
-      <VisualChoices plan={plan} clip={clip} change={change}/>
-      <div className="brief">
-        <h3>基础元素</h3>
-        {field('benefit','产品卖点与功能','写下产品能做什么、用什么画面证明')}
-        {field('sound','背景音效','填写环境声、动作声及出现时机')}
-        <h3>高级元素 <small>选填</small></h3>
-        {field('idea','创意与梗','从元素库选择，或写下人物视角、反应和反转',3)}
+    const defs=parts?.fields(path)||[]
+    const standard=defs.map(d=>d.name)
+    const selected=parts?picksOf(plan,path):{}
+    const marks=plan.选用元素||[]
+    const keys=[...new Set([...standard,...coreKeys])]
+    const savedOrder=H.useMemo(()=>layoutFor(plan),[id])
+    const order=state.id===id?state.order:savedOrder
+    const names=[...new Set([...order.filter(name=>keys.includes(name)),...keys])]
+    const values=name=>selected[name]|| (plan[name]?[plan[name]]:[])
+    const options=name=>defs.find(d=>d.name===name)?.values||[]
+    const track=(patch,msg)=>{
+      patch=Object.fromEntries(Object.entries(patch).filter(([key,value])=>JSON.stringify(plan[key]??'')!==JSON.stringify(value)))
+      const before=Object.fromEntries(Object.keys(patch).map(key=>[key,plan[key]??(key==='选用元素'?[]:'')]))
+      if(!Object.keys(before).length)return
+      setHistory(h=>[...h.slice(-19),{before,after:patch}])
+      change(patch); report(msg);edit(null)
+    }
+    function setOrder(list){
+      try{localStorage.setItem(id,JSON.stringify(list))}catch{}
+      setState({id,order:list})
+    }
+    function rearrange(from,to){
+      if(from===to||from<0||to<0||to>=names.length)return
+      setHistory(h=>[...h.slice(-19),{layout:names}])
+      setOrder(moveItem(names,from,to))
+      report('已调整积木顺序');edit(null)
+    }
+    function undo(){
+      const last=history.at(-1)
+      if(!last)return
+      if(last.layout)setOrder(last.layout)
+      else if(Object.entries(last.after).every(([key,v])=>JSON.stringify(plan[key]??'')===JSON.stringify(v)))change(last.before)
+      else {setHistory([]);report('内容已另行修改，已保留新内容');return}
+      setHistory(h=>h.slice(0,-1));report('已撤销');edit(null)
+    }
+    function patchFor(updates){
+      const plain={},next={...selected}
+      let withPicks=false
+      for(const [name,list] of Object.entries(updates)){
+        if(standard.includes(name)){
+          withPicks=true
+          if(list.length)next[name]=list
+          else delete next[name]
+        }else if(coreKeys.includes(name))plain[name]=list[0]||''
+      }
+      if(!withPicks)return plain
+      const patch=applyPicks(plan,next,path)
+      // Don't discard unrelated custom selections when editing one slot.
+      const stored={...fields.picks}
+      for(const key of standard)delete stored[key]
+      patch.备注=encode({...fields,picks:{...stored,...next}})
+      return {...plain,...patch}
+    }
+    function put(name,value){
+      const list=value?[value]:[]
+      track(patchFor({[name]:list}),value?'已放入'+name+' · '+value:'已移除'+name)
+      edit(null)
+    }
+    function fill(){
+      const remaining=defs.filter(d=>!values(d.name).length)
+      track(patchFor(Object.fromEntries(remaining.map(d=>[d.name,[d.values[0]]]))),'已补齐 '+remaining.length+' 块，原有选择已保留')
+    }
+    function setCue(field,value){
+      update(plan,field,value,patch=>track(patch,(value?'已更新':'已移除')+scripts[field]))
+    }
+    function addMark(item,slot,before){
+      let ids=marks.filter(x=>x!==item.id)
+      if(ids.length>=24){report('每个方案最多关联 24 个标注');return}
+      const pos=before?ids.indexOf(before):-1
+      if(!marks.includes(item.id))ids.splice(pos<0?ids.length:pos,0,item.id)
+      else ids=pos>=0?moveItem(marks,marks.indexOf(item.id),marks.indexOf(before)):marks
+      const update=slot?patchFor({[slot]:[item.value]}):{}
+      track({...update,选用元素:ids},slot?'已填入'+slot+'并关联标注':'已关联画面标注')
+    }
+    function start(item){
+      return {draggable:true,onDragStart:e=>{
+        e.stopPropagation()
+        e.dataTransfer.effectAllowed=item.kind==='move'?'move':'copy'
+        e.dataTransfer.setData('text/plain',item.value||item.name)
+        hand.current=item;setDrag(item)
+      },onDragEnd:finish}
+    }
+    function finish(){
+      hand.current=null;setDrag(null)
+      document.querySelectorAll('.mat .hovering').forEach(node=>node.classList.remove('hovering'))
+    }
+    function over(e){
+      if(!hand.current)return
+      e.preventDefault()
+      e.dataTransfer.dropEffect=hand.current.kind==='move'?'move':'copy'
+    }
+    function drop(e){
+      const item=hand.current
+      if(!item)return
+      e.preventDefault();finish()
+      const slot=e.target.closest('[data-slot]')?.dataset.slot
+      if(item.kind==='move'){
+        if(slot)rearrange(names.indexOf(item.name),names.indexOf(slot))
+      }else if(item.kind==='mark'){
+        addMark(item,slot,e.target.closest('[data-mark]')?.dataset.mark)
+      }else if(item.kind==='cue'){
+        const text=fields[item.name]
+        if(!text.split('\n').includes(item.value))setCue(item.name,[text,item.value].filter(Boolean).join('\n'))
+      }else put(item.name,item.value)
+    }
+    const references=marks.map(mid=>data?.parts.find(x=>x.id===mid)).filter(Boolean)
+    return {defs,values,options,fields,names,put,fill,editor,edit,setCue,track,report,message,references,marks,
+      undo:history.length?undo:null,rearrange,drag,start,finish,markProps:m=>start(sourceMark(m)),target:{onDragOver:over,onDrop:drop}}
+  }
+  function Shelf({kit,plan,entry}){
+    const {defs,values,put,start,finish}=kit
+    const [term,search]=H.useState('')
+    const query=term.trim().toLowerCase()
+    const visible=defs.filter(d=>[d.name,...d.values].join(' ').toLowerCase().includes(query))
+    return <div className="shelf">
+      <div className="filter"><label><lu/><input type="search" placeholder="搜索积木，如背景、人物" aria-label="搜索画面积木" value={term} onChange={e=>search(e.target.value)}/></label></div>
+      <div className="shelf-scroll" onDragStart={event=>{
+        const scene=event.target.closest('.scene-options button')
+        if(scene)start({name:'背景',value:scene.textContent.trim()}).onDragStart(event)
+      }} onDragEnd={finish}>
+        {!query&&window.campPicker?.render(H.createElement,plan,patch=>put('背景',patch.背景),entry)}
+        {visible.map(({name,values:choices})=><div key={name} className="brick-group" data-tone={theme(name)}>
+          <h3><SymbolIcon name={name}/>{name}</h3>
+          <div className="brick-options">{choices.map((value,i)=>{
+            const active=values(name).includes(value)
+            return <button type="button" key={value} {...start({name,value})} aria-pressed={active} title={(i===0?'原片 · ':'')+name+' · '+value} onClick={()=>put(name,value)}>
+              {active?<Wt/>:<span className="grip" aria-hidden="true"/>}{value}
+            </button>
+          })}</div>
+        </div>)}
+        {!visible.length&&<p className="empty">{defs.length?'没有匹配的积木。':'可从画面标注拖入积木，或点组合区的空位自定义。'}</p>}
       </div>
-      {children}
-      <details className="production" key={plan.方案编号}>
+    </div>
+  }
+  function ChangeBlock({kit,name}){
+    const isCue=!!scripts[name],label=scripts[name]||name
+    const value=isCue?kit.fields[name]:kit.values(name)[0]||''
+    const index=kit.names.indexOf(name)
+    const [text,set]=H.useState(value)
+    const close=()=>kit.edit(null)
+    const save=()=>{if(isCue)kit.setCue(name,text);else kit.put(name,text.trim());close()}
+    return <div className="brick-edit" data-tone={theme(name)} onKeyDown={e=>{
+      if(e.key==='Escape')close()
+      if((e.metaKey||e.ctrlKey)&&e.key==='Enter')save()
+    }}>
+      <div className="edit-head"><strong>{label}</strong>
+        {!isCue&&<>
+          <button aria-label={'前移'+label} disabled={index===0} onClick={()=>kit.rearrange(index,index-1)}><SymbolIcon name="back"/>前移</button>
+          <button aria-label={'后移'+label} disabled={index===kit.names.length-1} onClick={()=>kit.rearrange(index,index+1)}>后移<SymbolIcon name="next"/></button>
+        </>}
+      </div>
+      {!!kit.options(name).length&&<div className="brick-options">{kit.options(name).map(option=>
+        <button key={option} aria-pressed={text===option} onClick={()=>kit.put(name,option)}>{option}</button>)}</div>}
+      <textarea autoFocus rows={isCue?4:2} aria-label={label} placeholder={'自定义'+label} value={text} maxLength={coreKeys.includes(name)||isCue?1950:80} onChange={e=>set(e.target.value)}/>
+      <div><button onClick={close}>取消</button><button className="primary" onClick={save}>确定</button></div>
+    </div>
+  }
+  function Board({kit,plan,change,clip,seek}){
+    const {names,values,editor,edit,put,marks,fields,drag,references}=kit
+    const filled=names.filter(key=>values(key).length).length
+    const toggle=key=>edit(editor===key?null:key)
+    const hint=drag?.kind==='mark'?'放进格子替换内容，或拖到下方只引用标注':drag?.kind==='move'?'拖到另一块上调整顺序':drag?'松开即可放入「'+(scripts[drag.name]||drag.name)+'」':null
+    return <div className={'kit'+(drag?' dragging':'')}>
+      <button className="kit-jump" onClick={()=>document.querySelector('.library')?.scrollIntoView({block:'start'})}>↑ 返回元素库</button>
+      <div className="kit-head">
+        <strong>画面组合</strong><small>{filled} / {names.length}</small>
+        <div/>
+        {!!kit.defs.length&&<button disabled={kit.defs.every(d=>values(d.name).length)} title="只填入空位，保留已选积木" onClick={kit.fill}>补齐原片</button>}
+        <button disabled={!kit.undo} onClick={kit.undo||undefined}><SymbolIcon name="undo"/>撤销</button>
+      </div>
+      <div className="kit-note" role="status">{hint||kit.message||'点击或拖入积木，点已选积木可替换'}</div>
+      <div className="mat">
+        {names.map((name,i)=>{
+          const list=values(name),value=list[0]
+          const scene=name==='背景'&&window.campScenes?.find(x=>[x.id,x.preset,x.name].includes(value))
+          const active=editor===name,lit=drag&&drag.kind!=='move'&&drag.name===name
+          return <H.Fragment key={name}>
+            <div data-slot={name} data-tone={theme(name)} className={'brick'+(value?' full':' vacant')+(active||lit?' lit':'')} {...kit.start({kind:'move',name,value})}
+                onDragEnter={e=>{if(drag?.kind==='move'||drag?.kind==='mark')e.currentTarget.classList.add('hovering')}}
+                onDragLeave={e=>{if(!(e.relatedTarget instanceof Node&&e.currentTarget.contains(e.relatedTarget)))e.currentTarget.classList.remove('hovering')}}>
+              <button className="brick-body" onClick={()=>toggle(name)} aria-expanded={active} title={(value?list.join(' / ')+' · 替换':'添加')+name}
+                onKeyDown={e=>{if(e.altKey&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();kit.rearrange(i,i+(e.key==='ArrowLeft'?-1:1))}}}>
+                <span className="brick-label"><SymbolIcon name={name}/>{name}{list.length>1&&<b>×{list.length}</b>}</span>
+                {value&&<span className="brick-value">{scene&&<img src={'backgrounds/'+scene.id+'.jpg'} alt=""/>}<span>{list.join(' / ')}</span></span>}
+                {!value&&<Se/>}
+              </button>
+              {value&&<button className="brick-x" aria-label={'移除'+name} onClick={()=>put(name,'')}>{H.createElement(bt,{size:14})}</button>}
+            </div>
+            {active&&<ChangeBlock key={name} name={name} kit={kit}/>}
+          </H.Fragment>
+        })}
+      </div>
+      <div className="kit-head"><strong>画面标注</strong><small>{marks.length} / 24</small></div>
+      <div className={'mark-strip'+(drag?.kind==='mark'?' lit':'')}>
+        {!marks.length&&<small>从「画面标注」拖入或点 ＋ 引用镜头</small>}
+        {references.map(mark=><div key={mark.id} data-mark={mark.id} {...kit.markProps(mark)}>
+          <span className="grip"/><span title={mark.拆解}>{mark.元素}</span>
+          {mark.视频版本?.includes(clip?.id)&&<button className="time" onClick={()=>seek(mark)}>{L0(mark.时间秒)}</button>}
+          <button aria-label={'取消引用'+mark.元素} onClick={()=>kit.track({选用元素:marks.filter(x=>x!==mark.id)},'已取消引用')}>{H.createElement(bt,{size:14})}</button>
+        </div>)}
+      </div>
+      <div className="kit-head"><strong>Workflow 元素</strong></div>
+      <div className="story">
+        {Object.entries(scripts).map(([key,label])=><div key={key} data-tone={key} className={'story-slot'+(drag?.name===key?' lit':'')}>
+          <button onClick={()=>toggle(key)} aria-expanded={editor===key}>
+            <span className="brick-label"><SymbolIcon name={key}/>{label}{!fields[key]&&<Se/>}</span>
+            {fields[key]&&<span>{fields[key]}</span>}
+          </button>
+          {fields[key]&&<button className="brick-x" aria-label={'清空'+label} onClick={()=>kit.setCue(key,'')}>{H.createElement(bt,{size:14})}</button>}
+          {editor===key&&<ChangeBlock kit={kit} name={key}/>}
+        </div>)}
+      </div>
+      <details className="production">
         <summary>拍摄细节与备注</summary>
         <div className="inputs">
-          {p0.filter(name=>!['声音','备注'].includes(name)).map((name,index)=>
-            <label key={name}><span>{name}</span>{H.createElement(index<3?'input':'textarea',{value:plan[name]||'',rows:name==='镜头'?3:2,placeholder:'输入'+name,maxLength:1950,onChange:e=>change({[name]:e.target.value})})}</label>)}
-          {field('memo','备注','制作要求或待确认事项')}
+          {coreKeys.map((name,index)=><label key={name}><span>{name}</span>{H.createElement(index<3?'input':'textarea',{value:plan[name]||'',rows:name==='镜头'?3:2,placeholder:'输入'+name,maxLength:1950,onChange:e=>kit.put(name,e.target.value)})}</label>)}
+          <label><span>备注</span><textarea rows={3} placeholder="制作要求或待确认事项" aria-label="备注" value={fields.memo} onChange={e=>update(plan,'memo',e.target.value,change)}/></label>
         </div>
       </details>
+      {kit.defs.length>0&&<details className="production batch"><summary>多选组合与批量导出</summary><small>批量生成时，未替换的元素沿用原片内容。</small><VisualChoices plan={plan} clip={clip} change={change}/></details>}
       {(plan.备注?.length>1950||plan.声音?.length>1950)&&<p className="error" role="alert">请精简元素内容后保存。卖点、创意和备注合计最多 1950 字，背景音效最多 1950 字。</p>}
-    </>
+    </div>
   }
   function brief(plan,entry,data) {
     const {benefit,sound,idea,memo}=read(plan)
-    const items=[['Workflow 种类',category(entry)],['Workflow',Ne(primary(data,entry))],['产品卖点与功能',benefit],['背景音效',sound],['高级元素',idea],...choiceText(plan,data),
-      ...p0.filter(name=>!['声音','备注'].includes(name)).map(name=>[name,plan[name]]),['备注',memo]]
+    const choices=new Map(choiceText(plan,data))
+    const order=[...new Set([...layoutFor(plan),...choices.keys(),...coreKeys])]
+    const visual=order.filter(name=>coreKeys.includes(name)||choices.has(name)).map(name=>[name,choices.get(name)||plan[name]])
+    const items=[['Workflow 种类',category(entry)],['Workflow',Ne(primary(data,entry))],['产品卖点与功能',benefit],['背景音效',sound],['高级元素',idea],...visual,['备注',memo]]
     return items.filter(([,value])=>value).map(([name,value])=>'【'+name+'】'+value)
   }
   function exportRows(plans,data){
@@ -344,5 +599,5 @@ const workflowStudio = (() => {
         })
       })]
   }
-  return {Picker,Source,Library,Editor,brief,exportRows,defaults,entries,primary,versions,clipLabel,fromLink,switchClip}
+  return {Picker,Source,Library,Board,useKit,duplicateKey,brief,exportRows,defaults,entries,primary,versions,clipLabel,fromLink,switchClip}
 })()
