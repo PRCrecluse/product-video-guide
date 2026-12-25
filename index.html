@@ -160,6 +160,18 @@ h3{font-size:17px;margin:0 30px 5px 27px}.number{position:absolute;width:100%;to
  .select select{max-width:123px}.toolbar{flex-wrap:wrap}.case-info .compose{padding-inline:6px}.case-info h3,.case.folded h3{margin-right:105px}
 }
 @media print{.bar,.tools,.toolbar,.compose,.jump,.play,footer,.save,.ttfail{display:none!important}main{padding:0}.case{break-inside:avoid}.group{break-after:avoid}thead{position:static}.frame{max-width:140px}html{font-size:12px}}
+.source-bar,.source-options{display:flex;align-items:center;gap:10px}
+.source-bar{justify-content:flex-start;flex-wrap:wrap;font-size:12px;color:#606060;margin:-3px 0 16px}
+.source-options{background:#f2f2f2;border:1px solid #ededed;border-radius:22px;gap:2px;padding:2px}
+.source-options button{height:27px;border-radius:17px;padding:0 13px;font-weight:500}
+.source-options button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px #0001;color:#171717}
+.source-options button:disabled{cursor:default;color:#898989}
+#source-help{font-size:12px;overflow-wrap:anywhere}
+#source-help a{text-decoration:underline;text-underline-offset:3px}
+.media-empty{background:#f5f5f5;color:#656565;border-radius:12px;padding:16px 8px;font-size:13px;text-align:center}
+.meta,.case-info,.markList,.subheading,.skill{overflow-wrap:anywhere}
+@media(max-width:570px){.source-bar{gap:5px 10px;margin:0 0 12px}.source-options button{height:29px}#source-help{font-size:11px}}
+@media print{.source-bar{display:none!important}}
 </style>
 </head>
 <body>
@@ -167,11 +179,19 @@ h3{font-size:17px;margin:0 30px 5px 27px}.number{position:absolute;width:100%;to
 <header>
  <div class="identity"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="M10 9l5 3-5 3Z" fill="currentColor"/></svg><h1>产品视频库</h1></div>
  <div class="tools">
- <a class="pill studio" href="https://inverter-video-studio.xiangcesun.chatgpt.site/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg>元素组合工作台</a>
+ <a class="pill studio" href="./studio.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg>元素组合工作台</a>
  <details><summary class="pill">手册 <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="dropdown"><a href="Video-Guide.pdf" target="_blank" rel="noopener">原分镜手册 <span>PDF</span></a><a href="Video-Guide.docx" download>下载手册 <span>Word</span></a><button id="print">打印当前对照表</button></div></details>
  <a class="pill git" href="https://github.com/PRCrecluse/camp-background-library/tree/main/video-skills" target="_blank" rel="noopener" title="GitHub 私有仓库"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><span>Skill 仓库</span></a>
  </div>
 </header>
+<div class="source-bar">
+ <span>数据来源</span>
+ <div class="source-options" role="group" aria-label="选择数据来源">
+  <button id="published" aria-pressed="true">已发布</button>
+  <button id="notion" aria-pressed="false" disabled>Notion</button>
+ </div>
+ <span id="source-help" role="status"></span>
+</div>
 <div class="bar">
  <nav class="modes" aria-label="大类"><button data-key="all" aria-pressed="true">全部 <small>9</small></button><button data-key="B2C" aria-pressed="false">B2C <small>8</small></button><button data-key="B2B" aria-pressed="false">B2B <small>1</small></button></nav>
  <div class="end">
@@ -196,23 +216,113 @@ h3{font-size:17px;margin:0 30px 5px 27px}.number{position:absolute;width:100%;to
 const data={"groups":[["B2C","产品发布片",[5,9]],["B2C","TVC 生活广告",[1,8]],["B2C","POV 生活片段",[3,4]],["B2C","产品功效分镜短视频",[6,2]],["B2B","AI 老板视频 · 歌舞版",[7]]],"rows":[{"id":1,"title":"无字幕生活叙事","note":"让电视和猫的反应交代供电。","skill":"visual-product-story","action":"用生活动作讲产品","ref":[["SOLIX 供电与猫","https://www.tiktok.com/@anker_solix_us/video/7709966235382861070"]],"out":[["仪表版","01-tea",22],["箭头版","01-arrows",22],["箭头英文版","01-tea-en",22]],"extra":[["32 秒拟拍稿","01-storyboard.md"]]},{"id":2,"title":"电视供电演示","note":"从插头入座拍到电视亮起。","skill":"power-demo-breakdown","action":"按动作拆分供电演示","ref":[["SOLIX 便携储能","https://www.tiktok.com/@anker_solix_us/video/7709966235382861070"]],"out":[["居家供电第三版","02-take3",11.3],["车尾供电 V2","02-tk-v2",11.3],["TK-2000 供电","02-supply",11.3]],"extra":[["339 帧明细","02-solix.csv"]]},{"id":3,"title":"车尾看球","note":"用球迷的视线连接屏幕和反应。","skill":"product-pov-video","action":"安排主观视角和反应镜头","ref":[["EcoFlow 看球","https://www.tiktok.com/@ecoflowtech/video/7661944813612322066"]],"out":[["60 帧 V5","03-gameday-v5",11],["30 帧 V4","03-gameday",11]],"extra":[]},{"id":4,"title":"折椅动作精修","note":"对比两版翻椅时的重心变化。","skill":"video-motion-polish","action":"逐帧检查受力和动作","ref":[["EcoFlow 翻椅","https://www.tiktok.com/@ecoflowtech/video/7661944813612322066"]],"out":[["混合动作慢放","04-hybrid",5],["混合动作原速","04-normal",2.5],["慢放对比","04-chair",10],["原速 V4","03-gameday",11]],"extra":[]},{"id":5,"title":"户外电源开箱","note":"从户外拆箱拍到营灯点亮。","skill":"camp-product-video","action":"设计开箱与亮灯镜头","ref":[["EcoFlow 户外开箱","https://www.tiktok.com/@ecoflowtech/video/7697206579443092757"]],"out":[["草地开箱 V4","05-field-v4",18.04],["林地","05-forest",18],["晨雾湖畔","05-lake",18]],"extra":[]},{"id":6,"title":"海边夜营烤翅","note":"用前景逆变器、中景人物和远景海面交代同一场晚餐。","skill":"camp-ad-remix","action":"替换背景、人物和产品","ref":[["烤肉","https://www.tiktok.com/@ecoflowtech/video/7623679541520649490"],["山湾","https://www.tiktok.com/@momentsabloom/video/7502105525459356950"]],"out":[["连续镜头","06-bay",8.33],["连续镜头英文版","06-bay-en",8.33],["礁岸蓝衫版","06-reef",3.17],["六镜无字","06-clean",12],["英文版","06-en",12]],"extra":[["连续镜头版","../CAMP-CONTINUOUS.md"],["16 条样片","@camp-continuous-v1"]]},{"id":7,"title":"工厂老板唱跳","note":"仓库里抱着逆变器唱跳。含舞步与站唱口型，均为无声预演。","skill":"live-product-dance","action":"检查表情、握持和重心","ref":[["初版","07-first.mp4"],["手持 V3","07-original.mp4"]],"out":[["歌舞版","07-pose",15],["站唱 V5","07-vocal",7],["舞步 V4","07-dance-v4",3.38],["三镜重剪","07-recut",5],["站唱 V5 英文版","07-vocal-en",7]],"extra":[]},{"id":8,"title":"茶室暖色调","note":"同一底片，对照白瓷、机身和肤色。","skill":"cinematic-color-grade","action":"校准白色和暗部层次","ref":[["茶室原色","01-tea.mp4"]],"out":[["暖色版","08-amber",22]],"extra":[["色彩参考","https://film-grab.com/2021/04/16/little-women/"]]},{"id":9,"title":"三维硬件发布片","note":"展示机身结构、独立遥控和供电路径。可切换分镜预演。","skill":"product-cgi-reveal","action":"规划产品结构和运镜","ref":[["EcoFlow WAVE 2","https://www.tiktok.com/@ecoflowtech/video/7227376224346180865"]],"out":[["TK-2000 发布片","09-launch",30],["动态分镜","09-previs",15]],"extra":[["15 秒分镜","09-15.csv"],["30 秒分镜","09-30.csv"],["原片记录","09-full.csv"]]}],"marks":{"01-tea":[[2.46,46,35,"白瓷杯","茶水落进杯中"],[8.46,58,21,"逆变器","白色机身与电池同框"],[16.46,52,31,"电视","茶杯后方仍在播放海浪"],[20.46,46,69,"猫","手指托起猫的下巴"]],"01-arrows":[[0.46,53,73,"开场字幕","雨滴下方出现泡茶提示"],[5.46,61,51,"窗灯","室内有灯，字幕提示停电"],[9.46,50,68,"供电箭头","从电池指向房屋"],[14.46,51,68,"充电箭头","从发电机指向电池"]],"02-supply":[[1.46,18,47,"电池线","手指点向红线上的接头"],[3.46,82,85,"交流插头","黑色插头进入最右侧插孔"],[6.46,74,49,"遥控器","拇指按下红色电源键"],[9.46,53,25,"电视","猫在前景看足球比赛"]],"03-gameday-v5":[[2.46,81,62,"插头","右手将插头接入逆变器"],[3.46,56,50,"车尾电视","从两人背后看向球场"],[7.46,66,57,"折椅","白衣男子举拳，椅架下沉"],[9.46,40,48,"表情","切近景，男子侧头大笑"]],"03-gameday":[[2.46,81,62,"插头","右手将插头接入逆变器"],[3.46,56,50,"车尾电视","从两人背后看向球场"],[7.46,63,57,"折椅","白衣男子举拳，椅架下沉"],[8.46,34,43,"同伴","戴帽男子转头看向朋友"]],"04-chair":[[0.46,84,36,"举拳","两版都从双手举起开始"],[2.46,34,47,"鞋底","左侧旧版的脚抬得更高"],[4.46,95,64,"手掌","右侧新版用手撑住草地"],[7.46,82,46,"视线","右侧男子先转头看同伴"]],"05-forest":[[2.46,50,46,"包装箱","双手抓住机身两侧"],[4.46,60,57,"外接电池","红黑线分接左右两端"],[9.46,68,52,"交流插头","白色插头对准右侧插孔"],[12.46,50,58,"营灯","暖光透出白色灯罩"]],"05-lake":[[1.46,42,52,"湖面","岸边树影映入水面"],[7.46,49,49,"机身显示屏","屏幕亮起，显示电压"],[10.46,59,51,"交流插头","手指将白色插头推入插孔"],[15.46,83,60,"营灯","灯和逆变器回到同一张桌上"]],"06-bay":[[0.08,71,27,"远景 · 海面","远山下的浪线延伸到人物背后"],[2,58,52,"中景 · 烤夹","夹头落到奥尔良烤翅上"],[5,53,77,"前景 · 接线","黑色插头接在左侧插孔"],[8,31,24,"人物 · 视线","收手后，男士微微抬眼"]],"06-clean":[[1.5,52,67,"烤翅","夹子从烤盘上方落下"],[3,36,44,"指示灯","绿灯与插孔同框"],[9,48,41,"品尝","男士把食物送到嘴边"],[10.5,51,59,"逆变器","近景对焦机壳和接线"]],"08-amber":[[2.75,47,53,"白瓷杯","比较杯沿和茶汤的暖色"],[8.25,47,31,"白色机身","检查机身亮部是否偏黄"],[16.5,93,37,"台灯","比较暖灯与木墙的明暗层次"],[19.25,53,78,"猫的下巴","检查猫毛和手指的细节"]],"07-original":[[0,18,48,"抬膝","单脚支撑时双手托住机身"],[5.5,45,35,"双手","托举时保持左右握点"],[9.167,66,54,"侧倾","机身跟着身体向侧面倾斜"],[14.667,83,54,"插座","近距离展示输出面板"]],"07-recut":[[0,17,47,"抬膝","开场左侧膝盖先抬起"],[1.75,73,48,"换脚","切镜后换到画面右侧抬膝"],[3.5,44,45,"双手","镜头切近时双手仍托住底部"],[4.667,82,54,"插座","将面板送向镜头"]],"07-dance-v4":[[0.05,44,36,"机身","双手从底部托住红色外壳"],[1,66,47,"握点","侧移时手掌紧贴机身底部"],[2,50,42,"换边","回到中间时机身接近水平"],[2.667,75,91,"支撑脚","重心移到另一侧后起身"]],"06-en":[[1.5,52,67,"烤翅","夹子从烤盘上方落下"],[3,36,44,"指示灯","绿灯与插孔同框"],[9,48,41,"品尝","男士把食物送到嘴边"],[10.5,51,59,"逆变器","近景对焦机壳和接线"]],"09-previs":[[2,27,35,"直流电源","镜头绕到外置电源与线束"],[3.6,46,43,"遥控插头","插头沿接口方向靠拢"],[5.7,43,51,"遥控屏","扫光勾出独立屏幕"],[9.7,51,48,"交流插头","跟随线缆转向用电端"],[14.6,77,25,"台灯","灯亮起后回到设备全景"]],"07-vocal":[[0.15,49,25,"表情","正对镜头，微笑起唱"],[0.9,48,62,"产品正面","双手托平，逆变器标识朝前"],[3.25,78,80,"握点","切到近景，手掌仍托住底座"],[6.25,50,26,"口型","抬起下巴，嘴唇张开"]],"07-pose":[[1.5,47,18,"口型","看向镜头，开口演唱"],[3.5,84,47,"侧踢","踢腿时机身仍朝向镜头"],[11.5,54,61,"下蹲","双手把机身送向前方"],[14.5,55,42,"收尾","逆变器贴近镜头"]],"01-tea-en":[[2.46,46,35,"白瓷杯","茶水落进白瓷杯"],[5.46,58,51,"窗光","停电字幕出现，屋内仍亮着灯"],[9.46,50,68,"供电方向","箭头从电池指向房屋"],[14.46,51,68,"充电方向","箭头从发电机指向电池"]],"02-take3":[[0.74,32,56,"储电设备","把电池放到发电机旁"],[6.75,48,58,"充电显示","电量数字随充电推进"],[9.74,24,74,"交流插头","白色插头接入逆变器"],[10.74,39,78,"前景的猫","电视亮起，猫趴在膝上"]],"02-tk-v2":[[1.24,41,49,"外接电池","特写红黑线和电池端子"],[4.25,64,57,"插头","右手将插头推进插孔"],[6.74,62,78,"遥控器","拇指按向电视遥控器"],[7.74,55,49,"电视","两人坐在车尾看比赛"]],"04-hybrid":[[0.24,49,27,"举拳","白衣男子双手向上举起"],[1.24,65,69,"折椅","双脚抬起，座面下沉"],[2.24,84,71,"手掌","落地时用手撑住草地"],[3.74,62,45,"视线","转头看左侧同伴"]],"04-normal":[[0.11,64,44,"欢呼","两位球迷同时欢呼"],[0.61,67,59,"椅架","座面塌下，双脚抬起"],[1.11,79,57,"手掌","手掌撑住地面"],[1.86,64,46,"表情","白衣男子转头看同伴"]],"05-field-v4":[[3.44,68,49,"包装箱","掀开箱盖露出内衬"],[5.44,52,53,"逆变器","双手把设备放到木桌上"],[8.44,49,42,"接口","手指把线缆插入前面板"],[17.44,57,31,"俯拍全景","拉高机位交代设备与接线"]],"06-bay-en":[[0.48,67,30,"远景海面","浪线在人物背后延伸"],[2.45,53,51,"烤夹","夹头落到奥尔良烤翅上"],[5,53,77,"前景接线","黑色插头接在左侧插孔"],[6.46,68,27,"英文文案","产品名出现在海面上方"]],"06-reef":[[0.24,68,29,"礁岸","浪花越过深色礁石"],[0.74,36,49,"烤夹","男士把烤夹收回身前"],[1.74,66,73,"银色机身","前景保留金属散热棱线"],[2.74,30,21,"视线","男士略微抬头看向前方"]],"07-vocal-en":[[0.46,49,24,"表情","面向镜头微笑"],[2.46,49,62,"正面外壳","红色机身保持正面朝前"],[3.46,77,80,"握点","镜头切近时双手托住底座"],[6.46,50,27,"口型","略抬下巴，张嘴收尾"]],"09-launch":[[3.45,51,37,"机身铭牌","光线扫过顶盖上的标识"],[6.45,65,48,"散热风扇","气流线穿过背面格栅"],[21.45,41,50,"交流插头","插脚对准机身右侧插孔"],[26.45,82,27,"台灯","拉开镜头，灯与逆变器同框"]]}};
 const $=(s,base=document)=>base.querySelector(s), all=(s,base=document)=>Array.from(base.querySelectorAll(s));
 const repo='https://github.com/PRCrecluse/camp-background-library';
-const url=path=>path.startsWith('https://')?path:path.startsWith('@')?repo+'/releases/tag/'+path.slice(1):repo+'/blob/main/'+(path.startsWith('../')?path.slice(3):'video-skills/'+path);
+const liveKey='pv-live-v1',sourceKey='pv-source-v1';
+const escapeHTML=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
+const text=(value,limit=500)=>typeof value==='string'?value.slice(0,limit):'';
+const array=value=>Array.isArray(value)?value:[];
+const publishedMedia=new Map();
+for(const row of data.rows)for(const [,file,len] of [...row.out,...row.ref]){
+ if(!/^[\w-]+(?:\.mp4)?$/i.test(file))continue;
+ const stem=file.replace(/\.mp4$/i,'');
+ publishedMedia.set(stem,len||publishedMedia.get(stem));
+}
+function secureURL(raw){
+ if(typeof raw!=='string'||raw.length>4096||!/^https:\/\//i.test(raw)||/[\s<>"\\\x00-\x1f]/.test(raw))return '';
+ try{
+   const dest=new URL(raw);
+   if(dest.protocol==='https:'&&!dest.username&&!dest.password)return dest.href;
+ }catch{}
+ return '';
+}
+function url(path){
+ if(typeof path!=='string')return '';
+ if(/^@[\w.-]+$/.test(path))return repo+'/releases/tag/'+path.slice(1);
+ if(/^(?:\.\.\/)?[\w-][\w.-]*$/.test(path))return repo+'/blob/main/'+(path.startsWith('../')?path.slice(3):'video-skills/'+path);
+ return secureURL(path);
+}
+function mediaList(input,reference){
+ const result=[],used=new Set();
+ for(const entry of array(input).slice(0,80)){
+   if(!Array.isArray(entry))continue;
+   const [label,raw,len]=entry;
+   const file=text(raw,4096);
+   const stem=file.replace(/^https:\/\/prcrecluse\.github\.io\/product-video-guide\//i,'').replace(/^\.\//,'').replace(/\.mp4$/i,'');
+   const local=publishedMedia.has(stem),path=local?stem+(reference?'.mp4':''):secureURL(file);
+   if(!path||used.has(path))continue;
+   used.add(path);
+   result.push([text(label,120)||'视频',path,Number.isFinite(len)&&len>0?len:publishedMedia.get(stem)]);
+ }
+ return result;
+}
+function liveCatalog(raw){
+ if(!raw||raw.length>4000000)return null;
+ let value;
+ try{value=JSON.parse(raw)}catch{return null}
+ if(!value||!Array.isArray(value.rows)||!Array.isArray(value.groups))return null;
+ const rows=[],ids=new Set(),groups=[],used=new Set(),marks=Object.create(null);
+ for(const item of value.rows.slice(0,300)){
+   const id=typeof item?.id==='string'?Number(item.id):item?.id;
+   if(!Number.isSafeInteger(id)||id<=0||ids.has(id))continue;
+   const extra=[];
+   for(const e of array(item.extra).slice(0,24)){
+     if(Array.isArray(e)&&text(e[0])&&url(e[1]))extra.push([text(e[0],120),e[1]]);
+   }
+   rows.push({id,title:text(item.title,120)||'未命名案例',skill:text(item.skill,160),note:text(item.note,1000),
+     action:text(item.action,1000),ref:mediaList(item.ref,true),out:mediaList(item.out,false),extra});
+   ids.add(id);
+ }
+ for(const group of value.groups.slice(0,300)){
+   if(!Array.isArray(group))continue;
+   const [key,title,input]=group;
+   if(key!=='B2C'&&key!=='B2B')continue;
+   const children=[];
+   for(const ref of array(input).slice(0,300)){
+     if(typeof ref!=='number'&&typeof ref!=='string')continue;
+     const id=Number(ref);
+     if(ids.has(id)&&!used.has(id)){children.push(id);used.add(id)}
+   }
+   if(children.length)groups.push([key,text(title,120)||'其他',children]);
+ }
+ if(!groups.length)return null;
+ for(const stem of publishedMedia.keys()){
+   const list=value.marks?.[stem]??value.marks?.[stem+'.mp4']??data.marks[stem];
+   marks[stem]=[];
+   for(const mark of array(list).slice(0,100)){
+     if(!Array.isArray(mark))continue;
+     const [sec,x,y,label,detail]=mark;
+     if(![sec,x,y].every(Number.isFinite)||sec<0||x<0||x>100||y<0||y>100)continue;
+     marks[stem].push([sec,x,y,text(label,100),text(detail,500)]);
+   }
+ }
+ return {rows,groups,marks};
+}
+let catalog=data,liveData=null,lastLive,preference='';
+
 const icon=(path,cls='')=>'<svg aria-hidden="true" viewBox="0 0 24 24" class="'+cls+'"><path d="'+path+'"/></svg>';
 const arrow=icon('M6 18 18 6M6 6h12v12'), down=icon('M5 9l7 7 7-7','dropchev'), play=icon('M7 4.8Q7 3 8.6 4L20 11Q21.5 12 20 13L8.6 20Q7 21 7 19.2Z');
 
-const link=(label,to,cls='')=>'<a rel="noopener noreferrer" target="_blank" class="'+cls+'" href="'+to+'">'+label+arrow+'</a>';
+function link(label,to,cls=''){
+ const target=typeof to==='string'&&/\.mp4$/i.test(to)&&publishedMedia.has(to.slice(0,-4))?to:secureURL(to);
+ const safe=escapeHTML(label);
+ if(!target)return '<span class="'+cls+'">'+safe+'</span>';
+ return '<a rel="noopener noreferrer" target="_blank" class="'+cls+'" href="'+escapeHTML(target)+'">'+safe+arrow+'</a>';
+}
 const clock=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');
 const cell=(title,cls)=>'<td class="'+cls+'"><div class="mobile">'+title+'</div><div class="viewer"></div></td>';
-const byId=id=>data.rows.find(d=>d.id===id);
+const byId=id=>catalog.rows.find(d=>d.id===id);
 const table=$('table'),category=$('#category'),query=$('#query');
 let mode='all';
 const branches=new Map(),records=[];
 const storageKey='video-guide.folds.v1';
 let closed=new Set();
 try{closed=new Set(JSON.parse(localStorage.getItem(storageKey)||'[]'))}catch{}
+const publishedClosed=closed,notionClosed=new Set();
 const temporaryOpen=new Set();
 const isClosed=k=>closed.has(k)&&!temporaryOpen.has(k);
-function remember(){try{localStorage.setItem(storageKey,JSON.stringify([...closed]))}catch{}}
+function remember(){
+ if(catalog!==data)return;
+ try{localStorage.setItem(storageKey,JSON.stringify([...closed]))}catch{}
+}
 function changeFold(key,collapse){
  temporaryOpen.delete(key);
  if(collapse)closed.add(key);else closed.delete(key);
@@ -232,11 +342,11 @@ function addHeading(className,name,foldKey){
 }
 function mediaMarks(name){
  const stem=name.replace(/\.mp4$/i,'');
- return data.marks[stem]||data.marks[name]||data.marks[stem+'.mp4']||[];
+ return catalog.marks[stem]||catalog.marks[name]||catalog.marks[stem+'.mp4']||[];
 }
 function buildRows(){
  let count=0;
- data.groups.forEach(([key,title,items],idx)=>{
+ catalog.groups.forEach(([key,title,items],idx)=>{
    category.add(new Option(title,String(idx)));
    if(!branches.has(key))branches.set(key,addHeading('family',key,'category:'+key));
    const branch=branches.get(key),group=addHeading('group',title,'type:'+key+':'+title);
@@ -247,9 +357,9 @@ function buildRows(){
      const row=body.insertRow(),caseData=byId(id),{skill,ref,out,note,action,extra=[]}=caseData;
      row.id='case-'+id;row.className='case';
      const seq=String(id).padStart(2,'0'),extraLinks=extra.map(([text,to])=>link(text,url(to))).join('');
-     row.innerHTML='<th scope="row"><div class="case-info"><div class="number"><span>'+String(++count).padStart(2,'0')+'</span><a class="jump" title="此案例的固定链接" href="#case-'+id+'" aria-label="定位到'+caseData.title+'">'+icon('M10 13a4 4 0 0 0 6 0l3.5-3.5a4.3 4.3 0 0 0-6-6L11 6M14 11a4 4 0 0 0-6 0l-3.5 3.5a4.3 4.3 0 0 0 6 6L13 18')+'</a></div><h3><button class="fold case-title">'+chevron+caseData.title+'</button></h3><p class="desc">'+note+'</p><a class="compose" href="https://inverter-video-studio.xiangcesun.chatgpt.site/?case='+id+'" aria-label="用'+caseData.title+'创建组合">'+icon('M12 5v14M5 12h14')+'创建组合</a></div></th>'
+     row.innerHTML='<th scope="row"><div class="case-info"><div class="number"><span>'+String(++count).padStart(2,'0')+'</span><a class="jump" title="此案例的固定链接" href="#case-'+id+'" aria-label="定位到'+escapeHTML(caseData.title)+'">'+icon('M10 13a4 4 0 0 0 6 0l3.5-3.5a4.3 4.3 0 0 0-6-6L11 6M14 11a4 4 0 0 0-6 0l-3.5 3.5a4.3 4.3 0 0 0 6 6L13 18')+'</a></div><h3><button class="fold case-title">'+chevron+escapeHTML(caseData.title)+'</button></h3><p class="desc">'+escapeHTML(note)+'</p><a class="compose" href="./studio.html?case='+id+'" aria-label="用'+escapeHTML(caseData.title)+'创建组合">'+icon('M12 5v14M5 12h14')+'创建组合</a></div></th>'
      +cell('参考原片与链接','media ref')+cell('复刻成果','media output')
-     +'<td class="skillcell"><div class="skill"><span class="mobile">Skill</span>'+link('<span>'+skill+'</span>',url(seq+'-'+skill+'.md'),'skill-name')+'<div class="hint">'+action+'</div>'+(extraLinks?'<div class="ext">'+extraLinks+'</div>':'')+'</div></td>'
+     +'<td class="skillcell"><div class="skill"><span class="mobile">Skill</span>'+link(skill||'暂无 Skill',skill?url(seq+'-'+skill+'.md'):'','skill-name')+'<div class="hint">'+escapeHTML(action)+'</div>'+(extraLinks?'<div class="ext">'+extraLinks+'</div>':'')+'</div></td>'
      +'<td class="markcell"><div class="mobile">元素拆解 · 点击定位</div><div class="markList"></div></td>';
      const button=$('.case-title',row);
      button.dataset.fold=row.id;button.dataset.label=caseData.title;
@@ -265,7 +375,8 @@ function buildRows(){
 }
 function videoDOM(file,label,duration){
  const poster=file.replace('.mp4','.jpg');
- return '<video playsinline preload="none" aria-label="'+label+'" poster="'+poster+'" src="'+file+'"></video><button class="play" aria-label="播放'+label+'"><span>'+play+'</span></button><div class="marker" hidden></div><span class="runtime">'+clock(duration)+'</span>';
+ label=escapeHTML(label);
+ return '<video playsinline preload="none" aria-label="'+label+'" poster="'+escapeHTML(poster)+'" src="'+escapeHTML(file)+'"></video><button class="play" aria-label="播放'+label+'"><span>'+play+'</span></button><div class="marker" hidden></div><span class="runtime">'+(duration?clock(duration):'')+'</span>';
 }
 function stopOther(row,el){
  all('video').forEach(v=>{if(v!==el&&!v.paused&&!row.contains(v))v.pause()});
@@ -273,9 +384,16 @@ function stopOther(row,el){
 }
 function ttCommand(f,cmd){if(f.contentWindow)f.contentWindow.postMessage({type:cmd,'x-tiktok-player':true},'https://www.tiktok.com')}
 function remoteMedia(frame,label,target){
- const id=target.split('/').pop();
+ const address=new URL(target);
+ const match=/^(?:www\.|m\.)?tiktok\.com$/.test(address.hostname)&&address.pathname.match(/\/video\/(\d{8,25})\/?$/);
+ if(!match){
+   frame.className='media-empty';
+   frame.innerHTML=link('打开视频来源',target);
+   return;
+ }
+ const id=match[1];
  frame.className='frame tt';
- frame.innerHTML='<iframe loading="lazy" title="'+label+' · TikTok 原片" allowfullscreen allow="fullscreen; encrypted-media; picture-in-picture" src="https://www.tiktok.com/player/v1/'+id+'?force_muted=1&autoplay=0&volume_control=0&music_info=0&timestamp=0&rel=0&description=0&closed_caption=0"></iframe><div class="ttfail" hidden><span>原片暂时无法在此播放</span>'+link('在 TikTok 打开',target)+'<button>重试</button></div>';
+ frame.innerHTML='<iframe loading="lazy" title="'+escapeHTML(label)+' · TikTok 原片" allowfullscreen allow="fullscreen; encrypted-media; picture-in-picture" src="https://www.tiktok.com/player/v1/'+id+'?force_muted=1&autoplay=0&volume_control=0&music_info=0&timestamp=0&rel=0&description=0&closed_caption=0"></iframe><div class="ttfail" hidden><span>原片暂时无法在此播放</span>'+link('在 TikTok 打开',target)+'<button>重试</button></div>';
  $('.ttfail button',frame).onclick=()=>remoteMedia(frame,label,target);
 }
 window.addEventListener('message',e=>{
@@ -287,9 +405,15 @@ window.addEventListener('message',e=>{
 });
 function setMedia(row,c,source,idx){
  const wrap=$(source?'.ref .viewer':'.output .viewer',row),list=source?c.ref:c.out;
+ if(!source)$('.markList',row).replaceChildren();
+ if(!list[idx]){
+   const empty=document.createElement('div');empty.className='media-empty';
+   empty.textContent=source?'暂未提供原片':'暂未提供样片';
+   wrap.replaceChildren(empty);return;
+ }
  const [label,path,len]=list[idx],remote=path.startsWith('https:');
- const name=source||/\.mp4$/i.test(path)?path:path+'.mp4';
- const info=list.length===1?'<span class="single">'+label+'</span>':'<label class="choose"><select aria-label="'+c.title+(source?'参考原片':'成果版本')+'">'+list.map(([txt],i)=>'<option value="'+i+'" '+(idx===i?'selected':'')+'>'+txt+'</option>').join('')+'</select>'+down+'</label>';
+ const name=source||remote||/\.mp4$/i.test(path)?path:path+'.mp4';
+ const info=list.length===1?'<span class="single">'+escapeHTML(label)+'</span>':'<label class="choose"><select aria-label="'+escapeHTML(c.title)+(source?'参考原片':'成果版本')+'">'+list.map(([txt],i)=>'<option value="'+i+'" '+(idx===i?'selected':'')+'>'+escapeHTML(txt)+'</option>').join('')+'</select>'+down+'</label>';
  const openLink=link(list.length===1&&source?label:(source?'原片':'打开'),source?path:name,'origin');
  const old=$('video',wrap);if(old)old.pause();
  wrap.innerHTML='<div class="frame"></div><div class="meta">'+(source&&list.length===1?'':info)+openLink+'</div>';
@@ -312,7 +436,7 @@ function setMedia(row,c,source,idx){
    listBox.innerHTML='';
    marks.forEach(([sec,x,y,part,desc],i)=>{
      const btn=document.createElement('button');
-     btn.innerHTML='<span class="time">'+sec.toFixed(2)+'s</span><span><b>'+part+'</b><span class="detail">'+desc+'</span></span>';
+     btn.innerHTML='<span class="time">'+sec.toFixed(2)+'s</span><span><b>'+escapeHTML(part)+'</b><span class="detail">'+escapeHTML(desc)+'</span></span>';
      btn.setAttribute('aria-pressed','false');btn.title='定位至 '+sec+' 秒';
      btn.onclick=()=>{
       const selected=btn.getAttribute('aria-pressed')==='true';
@@ -422,7 +546,7 @@ $('#expand').onclick=()=>allFolds(false);
 $('#collapse').onclick=()=>allFolds(true);
 function pick(key){
  mode=key;category.value='';
- Array.from(category.options).slice(1).forEach((o,i)=>{o.hidden=mode!=='all'&&data.groups[i][0]!==mode;o.disabled=o.hidden});
+ Array.from(category.options).slice(1).forEach((o,i)=>{o.hidden=mode!=='all'&&catalog.groups[i][0]!==mode;o.disabled=o.hidden});
  filter();
 }
 $('.modes').onclick=e=>{const btn=e.target.closest('button');if(btn)pick(btn.dataset.key)};
@@ -443,7 +567,53 @@ table.addEventListener('click',e=>{
  const jump=e.target.closest('.jump');
  if(jump&&jump.hash===location.hash){e.preventDefault();anchor()}
 });
-buildRows();filter();requestAnimationFrame(anchor);window.addEventListener('hashchange',anchor);
+function renderCatalog(){
+ const next=liveData&&preference!=='published'?liveData:data;
+ $('#published').setAttribute('aria-pressed',String(next===data));
+ $('#notion').disabled=!liveData;
+ $('#notion').setAttribute('aria-pressed',String(next===liveData));
+ const help=$('#source-help');
+ if(liveData)help.textContent=next===data?'正在查看发布版本':'使用工作台在此浏览器同步的内容';
+ else{
+   help.textContent=lastLive?'同步数据不可用，':'';
+   const studio=document.createElement('a');
+   studio.href='./studio.html';studio.textContent='前往工作台同步 Notion';
+   help.append(studio);
+ }
+ if(catalog===next&&records.length)return;
+ const switching=(catalog===data)!==(next===data);
+ const previous=!switching&&category.value?catalog.groups[Number(category.value)]:null;
+ if(switching){query.value='';mode='all'}
+ closed=next===data?publishedClosed:notionClosed;
+ if(!liveData)notionClosed.clear();
+ catalog=next;
+ all('video',table).forEach(v=>v.pause());
+ all('tbody',table).forEach(node=>node.remove());
+ records.length=0;branches.clear();category.options.length=1;
+ buildRows();
+ const index=previous?catalog.groups.findIndex(g=>g[0]===previous[0]&&g[1]===previous[1]):-1;
+ category.value=index<0?'':String(index);
+ Array.from(category.options).slice(1).forEach((o,i)=>{o.hidden=mode!=='all'&&catalog.groups[i][0]!==mode;o.disabled=o.hidden});
+ filter();
+ if(location.hash)requestAnimationFrame(anchor);
+}
+function refreshCatalog(){
+ let raw=null;
+ try{raw=localStorage.getItem(liveKey);preference=localStorage.getItem(sourceKey)}catch{}
+ if(raw!==lastLive){lastLive=raw;liveData=liveCatalog(raw)}
+ renderCatalog();
+}
+function chooseSource(name){
+ preference=name;
+ try{localStorage.setItem(sourceKey,name)}catch{}
+ renderCatalog();
+}
+$('#published').onclick=()=>chooseSource('published');
+$('#notion').onclick=()=>chooseSource('notion');
+window.addEventListener('storage',e=>{if(e.key===null||e.key===liveKey||e.key===sourceKey)refreshCatalog()});
+window.addEventListener('pageshow',refreshCatalog);
+window.addEventListener('hashchange',anchor);
+refreshCatalog();
 </script>
 </body>
 </html>
