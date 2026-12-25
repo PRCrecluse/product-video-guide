@@ -115,7 +115,51 @@ h3{font-size:17px;margin:0 30px 5px 27px}.number{position:absolute;width:100%;to
 .markList .detail{font-size:12px;margin-top:1px}.meta select{max-width:100%}footer{display:block;line-height:1.8}footer a{display:inline-block;margin-top:10px}
 }
 @media(max-width:420px){.tools .git span{display:none}.tools .git{width:31px;justify-content:center;padding:0}.modes{width:100%}.searchbox{padding-inline:10px}.bar{gap:10px}.meta .origin{font-size:11px}.meta select{padding-left:5px}.modes button{flex:1}.markList button{padding-inline:0}.markList b{font-size:12px}.select select{max-width:145px}}
-@media print{.bar,.tools,.jump,.play,footer,.save,.ttfail{display:none!important}main{padding:0}.case{break-inside:avoid}.group{break-after:avoid}thead{position:static}.frame{max-width:140px}html{font-size:12px}}
+.tools .studio{background:#171717;color:white;border-color:#171717;font-weight:550}
+.tools .studio:hover{background:#393939}
+.toolbar,.toolbar div,.compose,.fold,.case-title{display:flex;align-items:center}
+.toolbar{justify-content:space-between;gap:8px;margin:-6px 0 9px;color:#666;font-size:12px}
+.toolbar div{gap:12px}.toolbar button{min-height:30px;color:#232323}
+.toolbar button:disabled{color:#999;cursor:default}
+.toolbar button:enabled:hover{text-decoration:underline;text-underline-offset:4px}
+.toolbar svg{width:14px;height:14px}.toolbar #clear{color:#555}
+.fold{width:100%;text-align:left;justify-content:flex-start;gap:10px}
+.fold svg{width:15px;height:15px;stroke-width:2;transition:transform .14s}
+.fold[aria-expanded=true] svg{transform:rotate(90deg)}
+.group th,.family th{padding:0;background:#f8f8f8;border-bottom:1px solid var(--line)}
+.group .fold,.family .fold{padding:10px 16px 10px 35px}
+.family .fold{padding-left:12px;background:#eee;font-weight:650;letter-spacing:.02em}
+.family .fold:hover,.group .fold:hover{background:#e7e7e7}
+.fold small{margin-left:auto;font-weight:400;letter-spacing:0;font-size:12px;color:#626262}
+.case-title{font-weight:inherit;text-align:left;justify-content:flex-start;gap:5px;line-height:inherit}
+.case-title svg{color:#666}.case-title:hover{text-decoration:underline;text-underline-offset:4px}
+.compose{gap:6px;font-size:12px;line-height:1.5;font-weight:550;width:max-content;border:1px solid #dcdcdc;border-radius:20px;padding:5px 11px;margin:15px 0 0}
+.compose svg{width:14px;height:14px}.compose:hover{color:white;background:#171717;border-color:#171717;text-decoration:none}
+.case.folded th{padding-block:10px}.case.folded .case-info{display:flex;align-items:center;gap:15px}
+.case.folded h3{font-size:15px;margin:0}.case.folded .desc{display:none}.case.folded .compose{margin:0 0 0 auto;flex-shrink:0}.case.folded .number{gap:10px}
+@media(max-width:800px){
+ .group th{padding:0!important}.family,.family th{display:block}
+ .family .fold{padding:10px}.group .fold{padding:9px 10px 9px 23px}
+ .toolbar{margin:0 0 7px}.toolbar div{gap:8px}
+ .case-info{position:relative}.number{pointer-events:none}.number a{pointer-events:auto}
+ .case-info h3{position:relative;margin-right:113px;min-height:28px;display:flex}
+ .case-info .compose{position:absolute;right:29px;top:0;margin:0;font-size:12px;padding:4px 8px;gap:3px}
+ .case.folded{padding:12px 0}.case.folded .case-info{display:block}
+ .case.folded h3{font-size:15px;margin:0 113px 0 27px}.case.folded .number{top:2px}
+ .jump{height:24px}.case-title{gap:3px}
+}
+@media(max-width:570px){
+ header{display:grid;grid-template-columns:auto auto;row-gap:12px}.tools{display:contents}
+ .tools .studio{grid-row:1;grid-column:2;justify-self:end;padding-inline:13px;height:34px}
+ .tools details{grid-column:1;grid-row:2;justify-self:start}.dropdown{right:auto;left:0}
+ .tools .git{grid-column:2;grid-row:2;justify-self:end;width:auto;padding-inline:10px}.tools .git span{display:inline}
+ .toolbar svg{display:none}.toolbar button{white-space:nowrap}
+ .case-info h3,.case.folded h3{font-size:15px}
+}
+@media(max-width:375px){
+ .select select{max-width:123px}.toolbar{flex-wrap:wrap}.case-info .compose{padding-inline:6px}.case-info h3,.case.folded h3{margin-right:105px}
+}
+@media print{.bar,.tools,.toolbar,.compose,.jump,.play,footer,.save,.ttfail{display:none!important}main{padding:0}.case{break-inside:avoid}.group{break-after:avoid}thead{position:static}.frame{max-width:140px}html{font-size:12px}}
 </style>
 </head>
 <body>
@@ -123,6 +167,7 @@ h3{font-size:17px;margin:0 30px 5px 27px}.number{position:absolute;width:100%;to
 <header>
  <div class="identity"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="M10 9l5 3-5 3Z" fill="currentColor"/></svg><h1>产品视频库</h1></div>
  <div class="tools">
+ <a class="pill studio" href="https://inverter-video-studio.xiangcesun.chatgpt.site/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg>元素组合工作台</a>
  <details><summary class="pill">手册 <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="dropdown"><a href="Video-Guide.pdf" target="_blank" rel="noopener">原分镜手册 <span>PDF</span></a><a href="Video-Guide.docx" download>下载手册 <span>Word</span></a><button id="print">打印当前对照表</button></div></details>
  <a class="pill git" href="https://github.com/PRCrecluse/camp-background-library/tree/main/video-skills" target="_blank" rel="noopener" title="GitHub 私有仓库"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><span>Skill 仓库</span></a>
  </div>
@@ -134,6 +179,10 @@ h3{font-size:17px;margin:0 30px 5px 27px}.number{position:absolute;width:100%;to
  <label class="searchbox"><svg viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="7.2"/><path d="m16 16 5 5"/></svg><input type="search" id="query" aria-label="搜索视频、Skill 或元素" placeholder="搜索视频、Skill 或元素"></label>
  </div>
 </div>
+<div class="toolbar">
+ <div><span id="results" role="status" aria-live="polite"></span><button id="clear" hidden>清除筛选</button></div>
+ <div><button id="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6-6 6 6M6 15l6 6 6-6"/></svg>全部展开</button><button id="collapse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 4 6 6 6-6M6 20l6-6 6 6"/></svg>全部收起</button></div>
+</div>
 <table aria-label="按视频类型对照原片、复刻成果、Skill 和元素拆解">
  <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"></colgroup>
  <thead><tr><th scope="col">名字</th><th class="mediaTitle" scope="col">参考原片与链接</th><th class="mediaTitle" scope="col">复刻成果</th><th scope="col">对应 Skill ↗</th><th scope="col"><div class="field-name">元素拆解 <small>点击定位到画面</small></div></th></tr></thead>
@@ -144,7 +193,7 @@ h3{font-size:17px;margin:0 30px 5px 27px}.number{position:absolute;width:100%;to
 </main>
 <script>
 'use strict';
-const data={"groups":[["B2C","产品发布片",[5,9]],["B2C","TVC 生活广告",[6,1,8]],["B2C","POV 生活片段",[3,4]],["B2C","产品功效分镜短视频",[2]],["B2B","AI 老板视频 · 歌舞版",[7]]],"rows":[{"id":1,"title":"无字幕生活叙事","note":"让电视和猫的反应交代供电。","skill":"visual-product-story","action":"用生活动作讲产品","ref":[["SOLIX 供电与猫","https://www.tiktok.com/@anker_solix_us/video/7709966235382861070"]],"out":[["仪表版","01-tea",22],["箭头版","01-arrows",22]],"extra":[["32 秒拟拍稿","01-storyboard.md"]]},{"id":2,"title":"电视供电演示","note":"从插头入座拍到电视亮起。","skill":"power-demo-breakdown","action":"按动作拆分供电演示","ref":[["SOLIX 便携储能","https://www.tiktok.com/@anker_solix_us/video/7709966235382861070"]],"out":[["TK-2000 供电","02-supply",11.3]],"extra":[["339 帧明细","02-solix.csv"]]},{"id":3,"title":"车尾看球","note":"用球迷的视线连接屏幕和反应。","skill":"product-pov-video","action":"安排主观视角和反应镜头","ref":[["EcoFlow 看球","https://www.tiktok.com/@ecoflowtech/video/7661944813612322066"]],"out":[["60 帧 V5","03-gameday-v5",11],["30 帧 V4","03-gameday",11]],"extra":[]},{"id":4,"title":"折椅动作精修","note":"对比两版翻椅时的重心变化。","skill":"video-motion-polish","action":"逐帧检查受力和动作","ref":[["EcoFlow 翻椅","https://www.tiktok.com/@ecoflowtech/video/7661944813612322066"]],"out":[["慢放对比","04-chair",10],["原速 V4","03-gameday",11]],"extra":[]},{"id":5,"title":"户外电源开箱","note":"从户外拆箱拍到营灯点亮。","skill":"camp-product-video","action":"设计开箱与亮灯镜头","ref":[["EcoFlow 户外开箱","https://www.tiktok.com/@ecoflowtech/video/7697206579443092757"]],"out":[["林地","05-forest",18],["晨雾湖畔","05-lake",18]],"extra":[]},{"id":6,"title":"海边夜营烤翅","note":"用前景逆变器、中景人物和远景海面交代同一场晚餐。","skill":"camp-ad-remix","action":"替换背景、人物和产品","ref":[["烤肉","https://www.tiktok.com/@ecoflowtech/video/7623679541520649490"],["山湾","https://www.tiktok.com/@momentsabloom/video/7502105525459356950"]],"out":[["连续镜头","06-bay",8.33],["六镜无字","06-clean",12],["英文版","06-en",12]],"extra":[["连续镜头版","../CAMP-CONTINUOUS.md"],["16 条样片","@camp-continuous-v1"]]},{"id":7,"title":"工厂老板唱跳","note":"仓库里抱着逆变器唱跳。含舞步与站唱口型，均为无声预演。","skill":"live-product-dance","action":"检查表情、握持和重心","ref":[["初版","07-first.mp4"],["手持 V3","07-original.mp4"]],"out":[["歌舞版","07-pose",15],["站唱 V5","07-vocal",7],["舞步 V4","07-dance-v4",3.38],["三镜重剪","07-recut",5]],"extra":[]},{"id":8,"title":"茶室暖色调","note":"同一底片，对照白瓷、机身和肤色。","skill":"cinematic-color-grade","action":"校准白色和暗部层次","ref":[["茶室原色","01-tea.mp4"]],"out":[["暖色版","08-amber",22]],"extra":[["色彩参考","https://film-grab.com/2021/04/16/little-women/"]]},{"id":9,"title":"三维硬件发布片","note":"15 秒动态分镜，展示直流输入、遥控与交流输出。","skill":"product-cgi-reveal","action":"规划产品结构和运镜","ref":[["EcoFlow WAVE 2","https://www.tiktok.com/@ecoflowtech/video/7227376224346180865"]],"out":[["动态分镜","09-previs",15]],"extra":[["15 秒分镜","09-15.csv"],["30 秒分镜","09-30.csv"],["原片记录","09-full.csv"]]}],"marks":{"01-tea":[[2.46,46,35,"白瓷杯","茶水落进杯中"],[8.46,58,21,"逆变器","白色机身与电池同框"],[16.46,52,31,"电视","茶杯后方仍在播放海浪"],[20.46,46,69,"猫","手指托起猫的下巴"]],"01-arrows":[[0.46,53,73,"开场字幕","雨滴下方出现泡茶提示"],[5.46,61,51,"窗灯","室内有灯，字幕提示停电"],[9.46,50,68,"供电箭头","从电池指向房屋"],[14.46,51,68,"充电箭头","从发电机指向电池"]],"02-supply":[[1.46,18,47,"电池线","手指点向红线上的接头"],[3.46,82,85,"交流插头","黑色插头进入最右侧插孔"],[6.46,74,49,"遥控器","拇指按下红色电源键"],[9.46,53,25,"电视","猫在前景看足球比赛"]],"03-gameday-v5":[[2.46,81,62,"插头","右手将插头接入逆变器"],[3.46,56,50,"车尾电视","从两人背后看向球场"],[7.46,66,57,"折椅","白衣男子举拳，椅架下沉"],[9.46,40,48,"表情","切近景，男子侧头大笑"]],"03-gameday":[[2.46,81,62,"插头","右手将插头接入逆变器"],[3.46,56,50,"车尾电视","从两人背后看向球场"],[7.46,63,57,"折椅","白衣男子举拳，椅架下沉"],[8.46,34,43,"同伴","戴帽男子转头看向朋友"]],"04-chair":[[0.46,84,36,"举拳","两版都从双手举起开始"],[2.46,34,47,"鞋底","左侧旧版的脚抬得更高"],[4.46,95,64,"手掌","右侧新版用手撑住草地"],[7.46,82,46,"视线","右侧男子先转头看同伴"]],"05-forest":[[2.46,50,46,"包装箱","双手抓住机身两侧"],[4.46,60,57,"外接电池","红黑线分接左右两端"],[9.46,68,52,"交流插头","白色插头对准右侧插孔"],[12.46,50,58,"营灯","暖光透出白色灯罩"]],"05-lake":[[1.46,42,52,"湖面","岸边树影映入水面"],[7.46,49,49,"机身显示屏","屏幕亮起，显示电压"],[10.46,59,51,"交流插头","手指将白色插头推入插孔"],[15.46,83,60,"营灯","灯和逆变器回到同一张桌上"]],"06-bay":[[0.08,71,27,"远景 · 海面","远山下的浪线延伸到人物背后"],[2,58,52,"中景 · 烤夹","夹头落到奥尔良烤翅上"],[5,53,77,"前景 · 接线","黑色插头接在左侧插孔"],[8,31,24,"人物 · 视线","收手后，男士微微抬眼"]],"06-clean":[[1.5,52,67,"烤翅","夹子从烤盘上方落下"],[3,36,44,"指示灯","绿灯与插孔同框"],[9,48,41,"品尝","男士把食物送到嘴边"],[10.5,51,59,"逆变器","近景对焦机壳和接线"]],"08-amber":[[2.75,47,53,"白瓷杯","比较杯沿和茶汤的暖色"],[8.25,47,31,"白色机身","检查机身亮部是否偏黄"],[16.5,93,37,"台灯","比较暖灯与木墙的明暗层次"],[19.25,53,78,"猫的下巴","检查猫毛和手指的细节"]],"07-original":[[0,18,48,"抬膝","单脚支撑时双手托住机身"],[5.5,45,35,"双手","托举时保持左右握点"],[9.167,66,54,"侧倾","机身跟着身体向侧面倾斜"],[14.667,83,54,"插座","近距离展示输出面板"]],"07-recut":[[0,17,47,"抬膝","开场左侧膝盖先抬起"],[1.75,73,48,"换脚","切镜后换到画面右侧抬膝"],[3.5,44,45,"双手","镜头切近时双手仍托住底部"],[4.667,82,54,"插座","将面板送向镜头"]],"07-dance-v4":[[0.05,44,36,"机身","双手从底部托住红色外壳"],[1,66,47,"握点","侧移时手掌紧贴机身底部"],[2,50,42,"换边","回到中间时机身接近水平"],[2.667,75,91,"支撑脚","重心移到另一侧后起身"]],"06-en":[[1.5,52,67,"烤翅","夹子从烤盘上方落下"],[3,36,44,"指示灯","绿灯与插孔同框"],[9,48,41,"品尝","男士把食物送到嘴边"],[10.5,51,59,"逆变器","近景对焦机壳和接线"]],"09-previs":[[2,27,35,"直流电源","镜头绕到外置电源与线束"],[3.6,46,43,"遥控插头","插头沿接口方向靠拢"],[5.7,43,51,"遥控屏","扫光勾出独立屏幕"],[9.7,51,48,"交流插头","跟随线缆转向用电端"],[14.6,77,25,"台灯","灯亮起后回到设备全景"]],"07-vocal":[[0.15,49,25,"表情","正对镜头，微笑起唱"],[0.9,48,62,"产品正面","双手托平，逆变器标识朝前"],[3.25,78,80,"握点","切到近景，手掌仍托住底座"],[6.25,50,26,"口型","抬起下巴，嘴唇张开"]],"07-pose":[[1.5,47,18,"口型","看向镜头，开口演唱"],[3.5,84,47,"侧踢","踢腿时机身仍朝向镜头"],[11.5,54,61,"下蹲","双手把机身送向前方"],[14.5,55,42,"收尾","逆变器贴近镜头"]]}};
+const data={"groups":[["B2C","产品发布片",[5,9]],["B2C","TVC 生活广告",[1,8]],["B2C","POV 生活片段",[3,4]],["B2C","产品功效分镜短视频",[6,2]],["B2B","AI 老板视频 · 歌舞版",[7]]],"rows":[{"id":1,"title":"无字幕生活叙事","note":"让电视和猫的反应交代供电。","skill":"visual-product-story","action":"用生活动作讲产品","ref":[["SOLIX 供电与猫","https://www.tiktok.com/@anker_solix_us/video/7709966235382861070"]],"out":[["仪表版","01-tea",22],["箭头版","01-arrows",22],["箭头英文版","01-tea-en",22]],"extra":[["32 秒拟拍稿","01-storyboard.md"]]},{"id":2,"title":"电视供电演示","note":"从插头入座拍到电视亮起。","skill":"power-demo-breakdown","action":"按动作拆分供电演示","ref":[["SOLIX 便携储能","https://www.tiktok.com/@anker_solix_us/video/7709966235382861070"]],"out":[["居家供电第三版","02-take3",11.3],["车尾供电 V2","02-tk-v2",11.3],["TK-2000 供电","02-supply",11.3]],"extra":[["339 帧明细","02-solix.csv"]]},{"id":3,"title":"车尾看球","note":"用球迷的视线连接屏幕和反应。","skill":"product-pov-video","action":"安排主观视角和反应镜头","ref":[["EcoFlow 看球","https://www.tiktok.com/@ecoflowtech/video/7661944813612322066"]],"out":[["60 帧 V5","03-gameday-v5",11],["30 帧 V4","03-gameday",11]],"extra":[]},{"id":4,"title":"折椅动作精修","note":"对比两版翻椅时的重心变化。","skill":"video-motion-polish","action":"逐帧检查受力和动作","ref":[["EcoFlow 翻椅","https://www.tiktok.com/@ecoflowtech/video/7661944813612322066"]],"out":[["混合动作慢放","04-hybrid",5],["混合动作原速","04-normal",2.5],["慢放对比","04-chair",10],["原速 V4","03-gameday",11]],"extra":[]},{"id":5,"title":"户外电源开箱","note":"从户外拆箱拍到营灯点亮。","skill":"camp-product-video","action":"设计开箱与亮灯镜头","ref":[["EcoFlow 户外开箱","https://www.tiktok.com/@ecoflowtech/video/7697206579443092757"]],"out":[["草地开箱 V4","05-field-v4",18.04],["林地","05-forest",18],["晨雾湖畔","05-lake",18]],"extra":[]},{"id":6,"title":"海边夜营烤翅","note":"用前景逆变器、中景人物和远景海面交代同一场晚餐。","skill":"camp-ad-remix","action":"替换背景、人物和产品","ref":[["烤肉","https://www.tiktok.com/@ecoflowtech/video/7623679541520649490"],["山湾","https://www.tiktok.com/@momentsabloom/video/7502105525459356950"]],"out":[["连续镜头","06-bay",8.33],["连续镜头英文版","06-bay-en",8.33],["礁岸蓝衫版","06-reef",3.17],["六镜无字","06-clean",12],["英文版","06-en",12]],"extra":[["连续镜头版","../CAMP-CONTINUOUS.md"],["16 条样片","@camp-continuous-v1"]]},{"id":7,"title":"工厂老板唱跳","note":"仓库里抱着逆变器唱跳。含舞步与站唱口型，均为无声预演。","skill":"live-product-dance","action":"检查表情、握持和重心","ref":[["初版","07-first.mp4"],["手持 V3","07-original.mp4"]],"out":[["歌舞版","07-pose",15],["站唱 V5","07-vocal",7],["舞步 V4","07-dance-v4",3.38],["三镜重剪","07-recut",5],["站唱 V5 英文版","07-vocal-en",7]],"extra":[]},{"id":8,"title":"茶室暖色调","note":"同一底片，对照白瓷、机身和肤色。","skill":"cinematic-color-grade","action":"校准白色和暗部层次","ref":[["茶室原色","01-tea.mp4"]],"out":[["暖色版","08-amber",22]],"extra":[["色彩参考","https://film-grab.com/2021/04/16/little-women/"]]},{"id":9,"title":"三维硬件发布片","note":"展示机身结构、独立遥控和供电路径。可切换分镜预演。","skill":"product-cgi-reveal","action":"规划产品结构和运镜","ref":[["EcoFlow WAVE 2","https://www.tiktok.com/@ecoflowtech/video/7227376224346180865"]],"out":[["TK-2000 发布片","09-launch",30],["动态分镜","09-previs",15]],"extra":[["15 秒分镜","09-15.csv"],["30 秒分镜","09-30.csv"],["原片记录","09-full.csv"]]}],"marks":{"01-tea":[[2.46,46,35,"白瓷杯","茶水落进杯中"],[8.46,58,21,"逆变器","白色机身与电池同框"],[16.46,52,31,"电视","茶杯后方仍在播放海浪"],[20.46,46,69,"猫","手指托起猫的下巴"]],"01-arrows":[[0.46,53,73,"开场字幕","雨滴下方出现泡茶提示"],[5.46,61,51,"窗灯","室内有灯，字幕提示停电"],[9.46,50,68,"供电箭头","从电池指向房屋"],[14.46,51,68,"充电箭头","从发电机指向电池"]],"02-supply":[[1.46,18,47,"电池线","手指点向红线上的接头"],[3.46,82,85,"交流插头","黑色插头进入最右侧插孔"],[6.46,74,49,"遥控器","拇指按下红色电源键"],[9.46,53,25,"电视","猫在前景看足球比赛"]],"03-gameday-v5":[[2.46,81,62,"插头","右手将插头接入逆变器"],[3.46,56,50,"车尾电视","从两人背后看向球场"],[7.46,66,57,"折椅","白衣男子举拳，椅架下沉"],[9.46,40,48,"表情","切近景，男子侧头大笑"]],"03-gameday":[[2.46,81,62,"插头","右手将插头接入逆变器"],[3.46,56,50,"车尾电视","从两人背后看向球场"],[7.46,63,57,"折椅","白衣男子举拳，椅架下沉"],[8.46,34,43,"同伴","戴帽男子转头看向朋友"]],"04-chair":[[0.46,84,36,"举拳","两版都从双手举起开始"],[2.46,34,47,"鞋底","左侧旧版的脚抬得更高"],[4.46,95,64,"手掌","右侧新版用手撑住草地"],[7.46,82,46,"视线","右侧男子先转头看同伴"]],"05-forest":[[2.46,50,46,"包装箱","双手抓住机身两侧"],[4.46,60,57,"外接电池","红黑线分接左右两端"],[9.46,68,52,"交流插头","白色插头对准右侧插孔"],[12.46,50,58,"营灯","暖光透出白色灯罩"]],"05-lake":[[1.46,42,52,"湖面","岸边树影映入水面"],[7.46,49,49,"机身显示屏","屏幕亮起，显示电压"],[10.46,59,51,"交流插头","手指将白色插头推入插孔"],[15.46,83,60,"营灯","灯和逆变器回到同一张桌上"]],"06-bay":[[0.08,71,27,"远景 · 海面","远山下的浪线延伸到人物背后"],[2,58,52,"中景 · 烤夹","夹头落到奥尔良烤翅上"],[5,53,77,"前景 · 接线","黑色插头接在左侧插孔"],[8,31,24,"人物 · 视线","收手后，男士微微抬眼"]],"06-clean":[[1.5,52,67,"烤翅","夹子从烤盘上方落下"],[3,36,44,"指示灯","绿灯与插孔同框"],[9,48,41,"品尝","男士把食物送到嘴边"],[10.5,51,59,"逆变器","近景对焦机壳和接线"]],"08-amber":[[2.75,47,53,"白瓷杯","比较杯沿和茶汤的暖色"],[8.25,47,31,"白色机身","检查机身亮部是否偏黄"],[16.5,93,37,"台灯","比较暖灯与木墙的明暗层次"],[19.25,53,78,"猫的下巴","检查猫毛和手指的细节"]],"07-original":[[0,18,48,"抬膝","单脚支撑时双手托住机身"],[5.5,45,35,"双手","托举时保持左右握点"],[9.167,66,54,"侧倾","机身跟着身体向侧面倾斜"],[14.667,83,54,"插座","近距离展示输出面板"]],"07-recut":[[0,17,47,"抬膝","开场左侧膝盖先抬起"],[1.75,73,48,"换脚","切镜后换到画面右侧抬膝"],[3.5,44,45,"双手","镜头切近时双手仍托住底部"],[4.667,82,54,"插座","将面板送向镜头"]],"07-dance-v4":[[0.05,44,36,"机身","双手从底部托住红色外壳"],[1,66,47,"握点","侧移时手掌紧贴机身底部"],[2,50,42,"换边","回到中间时机身接近水平"],[2.667,75,91,"支撑脚","重心移到另一侧后起身"]],"06-en":[[1.5,52,67,"烤翅","夹子从烤盘上方落下"],[3,36,44,"指示灯","绿灯与插孔同框"],[9,48,41,"品尝","男士把食物送到嘴边"],[10.5,51,59,"逆变器","近景对焦机壳和接线"]],"09-previs":[[2,27,35,"直流电源","镜头绕到外置电源与线束"],[3.6,46,43,"遥控插头","插头沿接口方向靠拢"],[5.7,43,51,"遥控屏","扫光勾出独立屏幕"],[9.7,51,48,"交流插头","跟随线缆转向用电端"],[14.6,77,25,"台灯","灯亮起后回到设备全景"]],"07-vocal":[[0.15,49,25,"表情","正对镜头，微笑起唱"],[0.9,48,62,"产品正面","双手托平，逆变器标识朝前"],[3.25,78,80,"握点","切到近景，手掌仍托住底座"],[6.25,50,26,"口型","抬起下巴，嘴唇张开"]],"07-pose":[[1.5,47,18,"口型","看向镜头，开口演唱"],[3.5,84,47,"侧踢","踢腿时机身仍朝向镜头"],[11.5,54,61,"下蹲","双手把机身送向前方"],[14.5,55,42,"收尾","逆变器贴近镜头"]],"01-tea-en":[[2.46,46,35,"白瓷杯","茶水落进白瓷杯"],[5.46,58,51,"窗光","停电字幕出现，屋内仍亮着灯"],[9.46,50,68,"供电方向","箭头从电池指向房屋"],[14.46,51,68,"充电方向","箭头从发电机指向电池"]],"02-take3":[[0.74,32,56,"储电设备","把电池放到发电机旁"],[6.75,48,58,"充电显示","电量数字随充电推进"],[9.74,24,74,"交流插头","白色插头接入逆变器"],[10.74,39,78,"前景的猫","电视亮起，猫趴在膝上"]],"02-tk-v2":[[1.24,41,49,"外接电池","特写红黑线和电池端子"],[4.25,64,57,"插头","右手将插头推进插孔"],[6.74,62,78,"遥控器","拇指按向电视遥控器"],[7.74,55,49,"电视","两人坐在车尾看比赛"]],"04-hybrid":[[0.24,49,27,"举拳","白衣男子双手向上举起"],[1.24,65,69,"折椅","双脚抬起，座面下沉"],[2.24,84,71,"手掌","落地时用手撑住草地"],[3.74,62,45,"视线","转头看左侧同伴"]],"04-normal":[[0.11,64,44,"欢呼","两位球迷同时欢呼"],[0.61,67,59,"椅架","座面塌下，双脚抬起"],[1.11,79,57,"手掌","手掌撑住地面"],[1.86,64,46,"表情","白衣男子转头看同伴"]],"05-field-v4":[[3.44,68,49,"包装箱","掀开箱盖露出内衬"],[5.44,52,53,"逆变器","双手把设备放到木桌上"],[8.44,49,42,"接口","手指把线缆插入前面板"],[17.44,57,31,"俯拍全景","拉高机位交代设备与接线"]],"06-bay-en":[[0.48,67,30,"远景海面","浪线在人物背后延伸"],[2.45,53,51,"烤夹","夹头落到奥尔良烤翅上"],[5,53,77,"前景接线","黑色插头接在左侧插孔"],[6.46,68,27,"英文文案","产品名出现在海面上方"]],"06-reef":[[0.24,68,29,"礁岸","浪花越过深色礁石"],[0.74,36,49,"烤夹","男士把烤夹收回身前"],[1.74,66,73,"银色机身","前景保留金属散热棱线"],[2.74,30,21,"视线","男士略微抬头看向前方"]],"07-vocal-en":[[0.46,49,24,"表情","面向镜头微笑"],[2.46,49,62,"正面外壳","红色机身保持正面朝前"],[3.46,77,80,"握点","镜头切近时双手托住底座"],[6.46,50,27,"口型","略抬下巴，张嘴收尾"]],"09-launch":[[3.45,51,37,"机身铭牌","光线扫过顶盖上的标识"],[6.45,65,48,"散热风扇","气流线穿过背面格栅"],[21.45,41,50,"交流插头","插脚对准机身右侧插孔"],[26.45,82,27,"台灯","拉开镜头，灯与逆变器同框"]]}};
 const $=(s,base=document)=>base.querySelector(s), all=(s,base=document)=>Array.from(base.querySelectorAll(s));
 const repo='https://github.com/PRCrecluse/camp-background-library';
 const url=path=>path.startsWith('https://')?path:path.startsWith('@')?repo+'/releases/tag/'+path.slice(1):repo+'/blob/main/'+(path.startsWith('../')?path.slice(3):'video-skills/'+path);
@@ -157,25 +206,61 @@ const cell=(title,cls)=>'<td class="'+cls+'"><div class="mobile">'+title+'</div>
 const byId=id=>data.rows.find(d=>d.id===id);
 const table=$('table'),category=$('#category'),query=$('#query');
 let mode='all';
+const branches=new Map(),records=[];
+const storageKey='video-guide.folds.v1';
+let closed=new Set();
+try{closed=new Set(JSON.parse(localStorage.getItem(storageKey)||'[]'))}catch{}
+const temporaryOpen=new Set();
+const isClosed=k=>closed.has(k)&&!temporaryOpen.has(k);
+function remember(){try{localStorage.setItem(storageKey,JSON.stringify([...closed]))}catch{}}
+function changeFold(key,collapse){
+ temporaryOpen.delete(key);
+ if(collapse)closed.add(key);else closed.delete(key);
+}
+function setExpanded(button,expanded){
+ button.setAttribute('aria-expanded',String(expanded));
+ button.title=(expanded?'收起':'展开')+button.dataset.label;
+}
+const chevron=icon('M9 5l7 7-7 7');
+function addHeading(className,name,foldKey){
+ const body=table.createTBody();
+ body.innerHTML='<tr class="'+className+'"><th scope="rowgroup" colspan="5"><button class="fold subheading">'+chevron+'<strong></strong><small></small></button></th></tr>';
+ $('strong',body).textContent=name;
+ const button=$('button',body);
+ button.dataset.fold=foldKey;button.dataset.label=name;
+ return {body,button,foldKey,items:[]};
+}
+function mediaMarks(name){
+ const stem=name.replace(/\.mp4$/i,'');
+ return data.marks[stem]||data.marks[name]||data.marks[stem+'.mp4']||[];
+}
 function buildRows(){
  let count=0;
  data.groups.forEach(([key,title,items],idx)=>{
    category.add(new Option(title,String(idx)));
-   const body=table.createTBody();
+   if(!branches.has(key))branches.set(key,addHeading('family',key,'category:'+key));
+   const branch=branches.get(key),group=addHeading('group',title,'type:'+key+':'+title);
+   branch.items.push(group);
+   const body=group.body;
    body.dataset.key=key;body.dataset.index=idx;
-   body.innerHTML='<tr class="group"><th colspan="5" scope="rowgroup"><div class="subheading"><strong>'+key+'</strong>'+icon('M9 5l7 7-7 7')+title+' <small></small></div></th></tr>';
    items.forEach(id=>{
-     const row=body.insertRow(),caseData=byId(id),{skill,ref,out,note,action,extra}=caseData;
+     const row=body.insertRow(),caseData=byId(id),{skill,ref,out,note,action,extra=[]}=caseData;
      row.id='case-'+id;row.className='case';
      const seq=String(id).padStart(2,'0'),extraLinks=extra.map(([text,to])=>link(text,url(to))).join('');
-     row.innerHTML='<th scope="row"><div class="number"><span>'+String(++count).padStart(2,'0')+'</span><a class="jump" title="此案例的固定链接" href="#case-'+id+'" aria-label="定位到'+caseData.title+'">'+icon('M10 13a4 4 0 0 0 6 0l3.5-3.5a4.3 4.3 0 0 0-6-6L11 6M14 11a4 4 0 0 0-6 0l-3.5 3.5a4.3 4.3 0 0 0 6 6L13 18')+'</a></div><h3>'+caseData.title+'</h3><p class="desc">'+note+'</p></th>'
+     row.innerHTML='<th scope="row"><div class="case-info"><div class="number"><span>'+String(++count).padStart(2,'0')+'</span><a class="jump" title="此案例的固定链接" href="#case-'+id+'" aria-label="定位到'+caseData.title+'">'+icon('M10 13a4 4 0 0 0 6 0l3.5-3.5a4.3 4.3 0 0 0-6-6L11 6M14 11a4 4 0 0 0-6 0l-3.5 3.5a4.3 4.3 0 0 0 6 6L13 18')+'</a></div><h3><button class="fold case-title">'+chevron+caseData.title+'</button></h3><p class="desc">'+note+'</p><a class="compose" href="https://inverter-video-studio.xiangcesun.chatgpt.site/?case='+id+'" aria-label="用'+caseData.title+'创建组合">'+icon('M12 5v14M5 12h14')+'创建组合</a></div></th>'
      +cell('参考原片与链接','media ref')+cell('复刻成果','media output')
      +'<td class="skillcell"><div class="skill"><span class="mobile">Skill</span>'+link('<span>'+skill+'</span>',url(seq+'-'+skill+'.md'),'skill-name')+'<div class="hint">'+action+'</div>'+(extraLinks?'<div class="ext">'+extraLinks+'</div>':'')+'</div></td>'
      +'<td class="markcell"><div class="mobile">元素拆解 · 点击定位</div><div class="markList"></div></td>';
-     row.dataset.search=[key,title,note,caseData.title,skill,action,ref.flat().join(' '),out.map(o=>o[0]+' '+data.marks[o[1]].flat().join(' ')).join(' ')].join(' ').toLowerCase();
-     setMedia(row,caseData,true,0);
-     setMedia(row,caseData,false,0);
+     const button=$('.case-title',row);
+     button.dataset.fold=row.id;button.dataset.label=caseData.title;
+     const rec={row,button,foldKey:row.id,group,branch,caseData,cells:all('td',row)};
+     group.items.push(rec);records.push(rec);
+     row.dataset.search=[key,title,note,caseData.title,skill,action,ref.flat().join(' '),extra.flat().join(' '),out.map(([label,code])=>[label,code,...mediaMarks(code).flat()].join(' ')).join(' ')].join(' ').toLowerCase();
    });
+ });
+ all('.modes button').forEach(b=>{
+   const k=b.dataset.key;
+   $('small',b).textContent=records.filter(r=>k==='all'||r.group.body.dataset.key===k).length;
  });
 }
 function videoDOM(file,label,duration){
@@ -203,12 +288,12 @@ window.addEventListener('message',e=>{
 function setMedia(row,c,source,idx){
  const wrap=$(source?'.ref .viewer':'.output .viewer',row),list=source?c.ref:c.out;
  const [label,path,len]=list[idx],remote=path.startsWith('https:');
- const name=source?path:path+'.mp4';
+ const name=source||/\.mp4$/i.test(path)?path:path+'.mp4';
  const info=list.length===1?'<span class="single">'+label+'</span>':'<label class="choose"><select aria-label="'+c.title+(source?'参考原片':'成果版本')+'">'+list.map(([txt],i)=>'<option value="'+i+'" '+(idx===i?'selected':'')+'>'+txt+'</option>').join('')+'</select>'+down+'</label>';
  const openLink=link(list.length===1&&source?label:(source?'原片':'打开'),source?path:name,'origin');
  const old=$('video',wrap);if(old)old.pause();
  wrap.innerHTML='<div class="frame"></div><div class="meta">'+(source&&list.length===1?'':info)+openLink+'</div>';
- const frame=$('.frame',wrap);
+ const frame=$('.frame',wrap);if(path==='09-launch'){frame.style.aspectRatio='16 / 9'}else if(path==='04-chair'){frame.style.aspectRatio='960 / 818'}else if(path==='04-hybrid'){frame.style.aspectRatio='782 / 918'}
  if(remote)remoteMedia(frame,label,path);
  else{
   frame.innerHTML=videoDOM(name,c.title+' · '+label,len||({'07-first.mp4':30,'07-original.mp4':15,'01-tea.mp4':22})[name]);
@@ -223,7 +308,7 @@ function setMedia(row,c,source,idx){
   v.onended=()=>{cover.hidden=false;timer.hidden=false;v.controls=false;};
   v.onerror=()=>{if(v.isConnected&&v.error){cover.hidden=true;timer.hidden=true;frame.insertAdjacentHTML('beforeend','<div class="ttfail"><span>视频加载失败</span>'+link('直接打开视频',name)+'<button>重新加载</button></div>');$('.ttfail button',frame).onclick=()=>setMedia(row,c,source,idx)}};
   if(!source){
-   const marks=data.marks[path],listBox=$('.markList',row);
+   const marks=mediaMarks(path),listBox=$('.markList',row);
    listBox.innerHTML='';
    marks.forEach(([sec,x,y,part,desc],i)=>{
      const btn=document.createElement('button');
@@ -250,7 +335,7 @@ function setMedia(row,c,source,idx){
       frame._align=position;
       const go=()=>{if(btn.getAttribute('aria-pressed')==='true'&&v.isConnected){v.currentTime=Math.min(sec,v.duration-.02);position()}};
       if(v.readyState>=1)go();else{v.addEventListener('loadedmetadata',go,{once:true});v.preload='auto';v.load()}
-      if(c.id===8){const ref=$('.ref video',row);ref.pause();ref.currentTime=sec;ref.controls=true;$('.ref .play',row).hidden=true;$('.ref .runtime',row).hidden=true}
+      if(c.id===8&&$('.ref video',row)){const ref=$('.ref video',row);ref.pause();ref.currentTime=sec;ref.controls=true;$('.ref .play',row).hidden=true;$('.ref .runtime',row).hidden=true}
       const box=frame.getBoundingClientRect();if(box.top<0||box.bottom>innerHeight+2)frame.scrollIntoView({block:'center'});
      };
      listBox.append(btn);
@@ -260,20 +345,81 @@ function setMedia(row,c,source,idx){
  const sel=$('select',wrap);if(sel)sel.onchange=()=>{setMedia(row,c,source,Number(sel.value));$('select',wrap).focus({preventScroll:true})};
 }
 window.addEventListener('resize',()=>all('.marked').forEach(f=>f._align?.()));
-function filter(){
- const q=query.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
- let count=0;
- all('tbody').forEach(body=>{
-   let seen=0;const show=(mode==='all'||body.dataset.key===mode)&&(!category.value||body.dataset.index===category.value);
-   all('.case',body).forEach(row=>{
-     row.hidden=!show||!q.every(term=>row.dataset.search.includes(term));
-     if(row.hidden){all('video',row).forEach(v=>v.pause());all('iframe',row).forEach(f=>ttCommand(f,'pause'))}else seen++;
-   });
-   $('.subheading small',body).textContent=seen+' 项';body.hidden=!seen;count+=seen;
- });
- $('.empty').hidden=!!count;
- all('.modes button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===mode)));
+function drawCase(rec,show){
+ const {row,button,cells,caseData}=rec;
+ const open=!isClosed(rec.foldKey);
+ row.hidden=!show;
+ setExpanded(button,open);
+ row.classList.toggle('folded',!open);
+ row.cells[0].colSpan=open?1:5;
+ cells.forEach(cell=>cell.hidden=!open);
+ if(show&&open){
+   if(!rec.ready){
+     setMedia(row,caseData,true,0);
+     setMedia(row,caseData,false,0);
+     rec.ready=true;
+   }else if(!rec.visible)requestAnimationFrame(()=>all('.marked',row).forEach(f=>f._align?.()));
+ }else if(rec.visible){
+   all('video',row).forEach(v=>v.pause());
+   all('iframe',row).forEach(f=>ttCommand(f,'pause'));
+ }
+ rec.visible=show&&open;
 }
+function heading(item,visible,count){
+ item.body.hidden=!visible;
+ setExpanded(item.button,!isClosed(item.foldKey));
+ $('small',item.button).textContent=count+' 项';
+}
+function render(){
+ let openCount=0,count=0,closedBranches=0,branchCount=0;
+ for(const branch of branches.values()){
+   const branchOpen=!isClosed(branch.foldKey);
+   let total=0;
+   for(const group of branch.items){
+     const matches=group.items.filter(r=>r.match).length;
+     total+=matches;
+     heading(group,branchOpen&&matches>0,matches);
+     for(const rec of group.items){
+       drawCase(rec,rec.match&&branchOpen&&!isClosed(group.foldKey));
+       if(rec.visible)openCount++;
+     }
+   }
+   if(total){branchCount++;if(!branchOpen)closedBranches++}
+   heading(branch,total>0,total);count+=total;
+ }
+ $('#expand').disabled=openCount===count;
+ $('#collapse').disabled=closedBranches===branchCount;
+ const active=Boolean(mode!=='all'||category.value||query.value.trim());
+ $('#results').textContent=(active?'匹配 ':'共 ')+count+' 个案例';
+ $('#clear').hidden=!active;
+ $('.empty').hidden=!!count;
+}
+function filter(){
+ const q=query.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+ const active=mode!=='all'||category.value||q.length;
+ temporaryOpen.clear();
+ for(const rec of records){
+   const {key,index}=rec.group.body.dataset;
+   rec.match=(mode==='all'||key===mode)&&(!category.value||category.value===index)&&q.every(term=>rec.row.dataset.search.includes(term));
+   if(active&&rec.match)for(const n of [rec,rec.group,rec.branch])temporaryOpen.add(n.foldKey);
+ }
+ all('.modes button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===mode)));
+ render();
+}
+function allFolds(collapse){
+ for(const rec of records)if(rec.match){
+   for(const node of [rec,rec.group,rec.branch])changeFold(node.foldKey,collapse);
+ }
+ remember();render();
+}
+table.addEventListener('click',e=>{
+ const button=e.target.closest('button[data-fold]');
+ if(!button)return;
+ const key=button.dataset.fold;
+ changeFold(key,!isClosed(key));remember();render();
+});
+$('#expand').onclick=()=>allFolds(false);
+$('#collapse').onclick=()=>allFolds(true);
 function pick(key){
  mode=key;category.value='';
  Array.from(category.options).slice(1).forEach((o,i)=>{o.hidden=mode!=='all'&&data.groups[i][0]!==mode;o.disabled=o.hidden});
@@ -281,11 +427,22 @@ function pick(key){
 }
 $('.modes').onclick=e=>{const btn=e.target.closest('button');if(btn)pick(btn.dataset.key)};
 query.oninput=filter;category.onchange=filter;
-$('#reset').onclick=()=>{query.value='';pick('all')};
+function reset(){query.value='';pick('all')}
+$('#reset').onclick=$('#clear').onclick=reset;
 document.addEventListener('click',e=>{if(!e.target.closest('details'))$('details').open=false});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('details').open=false});
 $('#print').onclick=()=>{$('details').open=false;window.print()};
-function anchor(){const id=location.hash.slice(1);if(/^case-[1-9]$/.test(id)){const row=document.getElementById(id);if(row.hidden||row.parentNode.hidden){query.value='';pick('all')}row.scrollIntoView({block:'start'})}}
+function anchor(){
+ const rec=records.find(item=>'#'+item.row.id===location.hash);
+ if(!rec)return;
+ if(!rec.match)reset();
+ for(const node of [rec,rec.group,rec.branch])temporaryOpen.add(node.foldKey);
+ render();rec.row.scrollIntoView({block:'start'});
+}
+table.addEventListener('click',e=>{
+ const jump=e.target.closest('.jump');
+ if(jump&&jump.hash===location.hash){e.preventDefault();anchor()}
+});
 buildRows();filter();requestAnimationFrame(anchor);window.addEventListener('hashchange',anchor);
 </script>
 </body>
