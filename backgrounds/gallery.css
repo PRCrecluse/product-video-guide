@@ -1,0 +1,49 @@
+#backgrounds{border-block:1px solid var(--line);margin-top:16px;scroll-margin-top:10px}
+#backgrounds>summary{display:flex;align-items:center;gap:10px;padding:13px 12px;font-weight:620;background:#f6f6f6}
+#backgrounds>summary:hover{background:#eee}
+#backgrounds>summary svg{width:15px;stroke-width:2}
+#backgrounds[open]>summary svg{transform:rotate(90deg)}
+#backgrounds>summary small{font-size:12px;margin-left:auto;font-weight:400;color:#626262}
+.scene-body{max-width:1140px;margin:auto;padding:20px 0}
+.scene-line,.scene-line>div,#scene-grid .caption,#scene-grid label,#scene-grid .use{display:flex;align-items:center;gap:10px}
+.scene-line,.scene-line>div{flex-wrap:wrap}
+.scene-line,#scene-grid .caption,#scene-grid .use{justify-content:space-between}
+.scene-line{font-size:13px}
+.scene-line span,.scene-note,#scene-grid p,#scene-grid label,#scene-grid summary{color:#626262;font-size:12px}
+#shores button,.batch button{padding:6px 12px;border-radius:24px}
+#shores button:hover,.batch button:hover{background:var(--wash)}
+#shores [aria-pressed=true],.batch #export-scenes{background:#181818;color:white}
+#scene-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px clamp(12px,2vw,32px);margin:18px 0 24px}
+#scene-grid article{display:flex;flex-direction:column;gap:9px;min-width:0}
+#scene-grid .frame{background:#eee}
+#scene-grid .frame:has(video[controls]){background:#111}
+#scene-grid .code{position:absolute;top:10px;left:10px;background:#111a;color:#fff;border-radius:6px;padding:3px 7px;font-size:11px;letter-spacing:.04em;pointer-events:none}
+#scene-grid label{gap:5px;cursor:pointer;white-space:nowrap;min-height:26px}
+#scene-grid input{width:15px;height:15px;accent-color:#151515;margin:0}
+#scene-grid h3{margin:0;font-size:16px}
+#scene-grid p{line-height:1.7;text-wrap:pretty}
+#scene-grid .use{margin-top:auto;flex-wrap:wrap;gap:6px;font-size:12px}
+#scene-grid .pill{padding:0 12px;height:32px;font-size:12px}
+#scene-grid summary{width:fit-content;padding:4px 0}
+#scene-grid summary::after{content:' ＋'}
+#scene-grid details[open] summary::after{content:' －'}
+#scene-grid details a,.scene-note a{color:#373737;display:inline-block}
+#scene-grid details a{font-size:12px;margin:2px 12px 0 0}
+.batch{border-top:1px solid var(--line);padding:17px 0 6px}
+.batch>div{gap:2px;margin-right:auto}
+.batch input{border:1px solid #ddd;border-radius:8px;padding:8px 11px;width:20%;min-width:130px}
+.batch button:disabled{opacity:.45;cursor:default}
+.scene-note{margin-top:7px;line-height:1.7}
+@media(max-width:860px){
+ #scene-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .batch>div{width:100%}.batch input{flex:1}
+}
+@media(max-width:570px){
+ .scene-body{padding:14px 0}.scene-line>div{gap:4px}
+ #scene-grid h3{font-size:14px}#scene-grid .caption{gap:3px}
+ #scene-grid .use{align-items:stretch;text-align:center;flex-direction:column}
+ #scene-grid .use a{padding:6px 0}
+ .batch input{width:40%;min-width:0}
+ .batch #export-scenes{width:100%}
+}
+@media print{#backgrounds:not([open]),.batch,#scene-grid .use,#scene-grid label,#shores{display:none}}
