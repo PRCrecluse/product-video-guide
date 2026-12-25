@@ -9,7 +9,7 @@
   function update(){
     panel.querySelector('#picked-scenes').textContent = '已选 '+chosen.size+' / '+scenes.length
     save.disabled = !chosen.size
-    for(const box of grid.querySelectorAll('input')) box.checked = chosen.has(box.value)
+    for(const box of grid.querySelectorAll('input[type=checkbox]')) box.checked = chosen.has(box.value)
     notice.textContent = hint
   }
   function build(){
@@ -42,6 +42,16 @@
         if(e.target.checked) chosen.add(c.id)
         else chosen.delete(c.id)
         update()
+      }
+      if(window.videoParts){
+        const choices=document.createElement('details'),label=document.createElement('summary')
+        label.textContent='替换食物、人物等元素'
+        const panel=document.createElement('div')
+        choices.className='swap-gallery'
+        choices.append(label,panel)
+        card.insertBefore(choices,card.querySelector('.use'))
+        const link=card.querySelector('.use .pill')
+        window.videoParts.mount(panel,c.id,link,'studio.html?case=6&clip=06-clean&bg='+c.id,c.name)
       }
       grid.append(card)
     }

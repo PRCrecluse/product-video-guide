@@ -58,14 +58,78 @@ const workflowStudio = (() => {
   const first='【产品卖点与功能】', second='【高级元素】', tail='【制作备注】'
   const escapeLine = text => text.replaceAll('\\','\\\\').replaceAll('\n','\\n').replaceAll('\r','\\r')
   const unescapeLine = text => text.replace(/\\([\\nr])/g,(_,x)=>x==='n'?'\n':x==='r'?'\r':x)
+  // Existing plans keep the same fields. Extra choices live in a separate labelled
+  // line within the workflow notes, leaving a user's free-form memo untouched.
+  const parts=window.videoParts
+  const marker='【画面替换】'
+  function splitMemo(raw) {
+    if(raw.startsWith(marker)&&raw.includes('\n')){
+      try{
+        const obj=JSON.parse(raw.slice(marker.length,raw.indexOf('\n')))
+        if(obj&&typeof obj==='object'&&!Array.isArray(obj))return {picks:obj,memo:raw.slice(raw.indexOf('\n')+1)}
+      }catch{}
+    }
+    return {picks:{},memo:raw}
+  }
+  function clipOf(plan,data){return data.clips.find(c=>plan.主视频?.includes(c.id))}
+  function picksOf(plan,path){
+    const defs=parts.fields(path),selected=parts.valid(read(plan).picks,defs)
+    for(const {name} of defs)if(parts.core.includes(name)){
+      const value=plan[name]
+      if(value&&selected[name]?.[0]!==value)selected[name]=[value]
+      if(!value)delete selected[name]
+    }
+    return selected
+  }
+  function cookingSound(food='烤翅',tool='烤夹'){
+    return recipes['camp-ad-remix'].find(x=>x.field==='sound').text.replace('烤翅',()=>food).replace('烤夹',()=>tool)
+  }
+  function applyPicks(plan,selected,path){
+    const updates={},old=picksOf(plan,path),fields=read(plan)
+    for(const name of parts.core){
+      if(old[name]||selected[name])updates[name]=selected[name]?.[0]||''
+    }
+    // Refresh only untouched food wording supplied by this workflow.
+    const before=old.食物?.[0]||'烤翅',after=selected.食物?.[0]||'烤翅'
+    if(fields.sound===cookingSound(before,old.厨具?.[0]))updates.声音=cookingSound(after,selected.厨具?.[0])
+    updates.备注=encode({...fields,picks:selected})
+    return updates
+  }
+  function VisualChoices({plan,clip,change}){
+    const path=clip?.视频地址,root=H.useRef(),latest=H.useRef(),sync=H.useRef()
+    latest.current={plan,change}
+    H.useLayoutEffect(()=>{
+      if(!parts||!path||!root.current)return
+      sync.current=parts.picker(root.current,path,picksOf(plan,path),next=>{
+        const current=latest.current
+        current.change(applyPicks(current.plan,next,path))
+      },plan.方案名)
+    },[path,plan.方案编号])
+    H.useLayoutEffect(()=>{if(parts)sync.current?.(picksOf(plan,path))},[plan,path])
+    if(!parts?.fields(path).length)return null
+    return <div ref={root}/>
+  }
+  function breakdown(plan,data){
+    const path=clipOf(plan,data)?.视频地址
+    if(!parts)return {}
+    const picked=picksOf(plan,path)
+    const stored=read(plan).picks||{}
+    for(const [k,v] of Object.entries(stored))if(!parts.core.includes(k)&&Array.isArray(v)&&v.length&&!picked[k])picked[k]=v
+    return picked
+  }
+  function choiceText(plan,data) {
+    return Object.entries(breakdown(plan,data)).filter(([k,v])=>!parts.core.includes(k)||v.length>1)
+      .map(([k,v])=>[k,v.join(' / ')])
+  }
   function read(plan) {
     const raw=plan.备注 || '', lines=raw.split('\n')
     const sound=plan.声音 || ''
     if (!lines[0].startsWith(first) || !lines[1]?.startsWith(second) || !lines[2]?.startsWith(tail))
       return {benefit:'',sound,idea:'',memo:raw}
-    return {benefit:unescapeLine(lines[0].slice(first.length)), sound, idea:unescapeLine(lines[1].slice(second.length)),memo:lines.slice(2).join('\n').slice(tail.length)}
+    return {benefit:unescapeLine(lines[0].slice(first.length)), sound, idea:unescapeLine(lines[1].slice(second.length)),...splitMemo(lines.slice(2).join('\n').slice(tail.length))}
   }
-  function encode({benefit,idea,memo}) {
+  function encode({benefit,idea,memo,picks={}}) {
+    if(Object.keys(picks).length)return [first+escapeLine(benefit),second+escapeLine(idea),tail+marker+JSON.stringify(picks),memo].join('\n')
     return benefit||idea ? [first+escapeLine(benefit),second+escapeLine(idea),tail+memo].join('\n') : memo
   }
   // The chair study shares the game-day reference. Keep its original case/clip
@@ -106,7 +170,9 @@ const workflowStudio = (() => {
   function fromLink(data,entry,path){
     const clip=path&&versions(data,entry).find(x=>x.角色!=='参考'&&[x.视频地址,x.视频地址?.replace(Ji,'').replace(/\.mp4$/,'')].includes(path))||Qi(data,entry)
     const owner=clip&&data.cases.find(x=>fo(clip,x.id))||entry
-    return {...Qd(owner,clip),方案名:Ne(primary(data,owner))+' · 新组合'}
+    const plan={...Qd(owner,clip),方案名:Ne(primary(data,owner))+' · 新组合'}
+    const selected=parts?.linked(clip?.视频地址)
+    return selected&&Object.keys(selected).length?{...plan,...applyPicks(plan,selected,clip.视频地址)}:plan
   }
   function switchClip(data,id){
     const clip=data.clips.find(x=>x.id===id)
@@ -223,12 +289,13 @@ const workflowStudio = (() => {
       </>}
     </>
   }
-  function Editor({plan,change,children}){
+  function Editor({plan,clip,change,children}){
     const fields=read(plan)
     const field=(key,label,placeholder,rows=2)=><label>{label}
       <textarea rows={rows} aria-label={label} placeholder={placeholder} value={fields[key]} onChange={e=>update(plan,key,e.target.value,change)}/>
     </label>
     return <>
+      <VisualChoices plan={plan} clip={clip} change={change}/>
       <div className="brief">
         <h3>基础元素</h3>
         {field('benefit','产品卖点与功能','写下产品能做什么、用什么画面证明')}
@@ -250,15 +317,31 @@ const workflowStudio = (() => {
   }
   function brief(plan,entry,data) {
     const {benefit,sound,idea,memo}=read(plan)
-    const items=[['Workflow 种类',category(entry)],['Workflow',Ne(primary(data,entry))],['产品卖点与功能',benefit],['背景音效',sound],['高级元素',idea],
+    const items=[['Workflow 种类',category(entry)],['Workflow',Ne(primary(data,entry))],['产品卖点与功能',benefit],['背景音效',sound],['高级元素',idea],...choiceText(plan,data),
       ...p0.filter(name=>!['声音','备注'].includes(name)).map(name=>[name,plan[name]]),['备注',memo]]
     return items.filter(([,value])=>value).map(([name,value])=>'【'+name+'】'+value)
   }
   function exportRows(plans,data){
-    return [['片名','背景','人物','产品','Workflow 种类','Workflow','产品卖点与功能','背景音效','高级元素','动作','道具','镜头','备注'],
-      ...plans.map(plan=>{
+    const extras=[...new Set(plans.flatMap(plan=>{
+      if(!parts)return []
+      const names=choiceText(plan,data).map(([name])=>name)
+      if(Object.keys(read(plan).picks||{}).length)names.push(...parts.fields(clipOf(plan,data)?.视频地址).map(f=>f.name))
+      return names.filter(k=>!parts.core.includes(k))
+    }))]
+    return [['片名','背景','人物','产品','Workflow 种类','Workflow','产品卖点与功能','背景音效','高级元素','动作','道具','镜头','备注',...extras,'来源版本'],
+      ...plans.flatMap(plan=>{
         const entry=data.cases.find(row=>plan.来源案例?.includes(row.id)), {benefit,sound,idea,memo}=read(plan)
-        return [plan.方案名,plan.背景,plan.人物,plan.产品,entry?.视频类型,primary(data,entry)?.名字,benefit,sound,idea,plan.动作,plan.道具,plan.镜头,memo]
+        const picks=breakdown(plan,data)
+        const rows=!parts?[{}]:parts.count(picks)>3000?[Object.fromEntries(Object.entries(picks).map(([k,v])=>[k,v.join(' / ')]))]:parts.permutations(picks)
+        return rows.map((patch,i)=>{
+          const value={...plan,...patch}
+          if(parts&&Object.keys(read(plan).picks||{}).length){
+            for(const f of parts.fields(clipOf(plan,data)?.视频地址))if(!value[f.name])value[f.name]=f.values[0]
+          }
+          const title=plan.方案名+(rows.length>1?'-'+String(i+1).padStart(3,'0'):'')
+          const audio=sound===cookingSound(picks.食物?.[0],picks.厨具?.[0])?cookingSound(patch.食物,patch.厨具):sound
+          return [title,value.背景,value.人物,value.产品,entry?.视频类型,primary(data,entry)?.名字,benefit,audio,idea,value.动作,value.道具,value.镜头,memo,...extras.map(k=>value[k]),clipOf(plan,data)?.版本]
+        })
       })]
   }
   return {Picker,Source,Library,Editor,brief,exportRows,defaults,entries,primary,versions,clipLabel,fromLink,switchClip}
