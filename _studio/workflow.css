@@ -1,0 +1,82 @@
+.flowbar,.pickers,.archives,.plan-tools,.scope,.points,.cue .item>div{display:flex;align-items:center}
+.flowbar{justify-content:space-between;gap:28px;padding:21px 0 23px}
+.pickers,.archives{align-items:flex-end;gap:14px;min-width:0}
+.pickers{flex:1;max-width:620px}
+.archives{flex:1;max-width:570px}
+.flowbar label{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;flex:1;gap:8px;font-size:13px;font-weight:600}
+.flowbar select{width:100%;padding-right:24px;text-overflow:ellipsis;font-size:14px;height:40px}
+.flow-next{font-size:24px;line-height:40px;color:#aaa}
+.archives label{font-weight:400;color:#6a6a6a}
+.archives select{font-size:13px;color:#333}
+.plan-tools{gap:7px}
+.plan-tools button{padding:8px 10px;height:40px;gap:5px}
+.workflow-name{min-width:0;flex:1;display:grid;gap:3px}
+.workflow-name>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.workflow-name strong{font-weight:580;font-size:14px}
+.workflow-name small{font:12px/1.35 ui-monospace,monospace}
+.library h2 small{font-size:11px}
+.library .panes{margin-bottom:12px}
+.scope{gap:18px;margin-bottom:4px}
+.scope button{border:0;background:none;padding:5px 0;border-radius:0;color:#777;font-size:12px;border-bottom:2px solid transparent}
+.scope button[aria-pressed=true]{color:#161616;border-color:currentColor;font-weight:580}
+.cue-list{max-height:max(550px,calc(100dvh - 345px));overflow:auto;scrollbar-width:thin;padding-right:3px}
+.library h3,.brief h3{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:650;letter-spacing:.15px;margin:0}
+.cue-list h3{margin:17px 0 3px}
+.cue-list .cue{padding:12px 0 15px}
+.cue .item{gap:10px}
+.cue .item>div{gap:5px 9px;flex-wrap:wrap}
+.cue .item strong{font-weight:550;font-size:13px}
+.cue .item small{font-size:11px}
+.cue p{color:#565656;line-height:1.7;margin:4px 0 0}
+.cue .choose{width:29px;height:29px;padding:0}
+.points{gap:6px;flex-wrap:wrap;margin-top:9px}
+.points .time{background:#f5f5f5;color:#555;font-size:11px;padding:4px 6px;border-radius:5px}
+.points .time:hover{background:#e9e9e9}
+.brief{margin:21px 0 16px}
+.brief h3{margin-bottom:12px}
+.brief h3:not(:first-child){margin-top:19px;padding-top:16px;border-top:1px solid var(--line)}
+.brief label{display:grid;font-size:12px;color:#585858;gap:6px;margin-top:11px}
+.brief textarea{color:#202020;padding:8px 10px;width:100%;line-height:1.6;field-sizing:content;min-height:60px}
+.assembly .picked{margin:16px 0;padding:0 0 14px}
+.assembly .picked>div{margin-top:7px}
+.production summary{cursor:pointer;font-size:13px;font-weight:550}
+.production[open] summary{margin-bottom:15px}
+.production .inputs label{grid-template-columns:40px minmax(0,1fr)}
+.production .inputs textarea{min-width:0}
+.assembly .error{margin-top:16px}
+.assembly .actions{margin:20px 0 0}
+@media(max-width:1180px){
+ .flowbar{gap:16px}
+ .pickers,.archives{gap:9px}
+ .plan-tools button{padding-inline:7px;font-size:12px}
+ .flowbar select{font-size:13px;padding-right:8px}
+}
+@media(max-width:1040px){
+ .flowbar{display:grid;grid-template-columns:minmax(0,1fr)}
+ .pickers,.archives{max-width:none}
+ .archives label{display:flex;align-items:center;gap:15px;white-space:nowrap}
+ .archives select{flex:1}
+ .brief{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+ .brief h3,.brief label:last-child{grid-column:1/-1}
+ .brief h3,.brief label{margin:0}
+ .brief h3:not(:first-child){margin-top:5px}
+}
+@media(max-width:690px){
+ .flowbar{gap:12px;padding:15px 0}
+ .flow-next{display:none}
+ .pickers,.archives,.plan-tools{gap:8px}
+ .pickers label{font-size:12px;gap:6px}
+ .archives{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+ .archives label{font-size:12px;gap:10px}
+ .archives select,.flowbar select{padding-inline:6px;height:38px}
+ .plan-tools button{flex:1;height:35px}
+ .plan-tools button:first-child{flex:.75}
+ .brief{display:block}
+ .brief label{margin-top:10px}
+ .brief h3:not(:first-child){margin-top:18px}
+ .cue-list{max-height:none}
+ .scope:has(button:last-child[aria-pressed=true])~.cue-list{max-height:490px}
+ .library .panes button{font-size:12px}
+ .workflow-name{padding-block:2px}
+ .cue .choose{width:34px;height:34px}
+}
