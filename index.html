@@ -403,7 +403,7 @@ function buildRows(){
    items.forEach(id=>{
      const row=body.insertRow(),caseData=byId(id),{skill,ref,out,note,action,extra=[]}=caseData;
      row.id='case-'+id;row.className='case';
-     const seq=String(id).padStart(2,'0'),extraLinks=extra.map(([text,to])=>link(text,url(to))).join('')+(skill==='camp-ad-remix'?'<a href="#backgrounds">背景参考</a>':'');
+     const seq=String(id).padStart(2,'0'),extraLinks=extra.map(([text,to])=>link(text,url(to))).join('')+(skill==='camp-ad-remix'?'<a href="#backgrounds">背景参考</a>':'')+(id===5?'<a href="./assets/outdoor-courtyard/">新版庭院素材库与预览</a>':'');
      row.innerHTML='<th scope="row"><div class="case-info"><div class="number"><span>'+String(++count).padStart(2,'0')+'</span><a class="jump" title="此案例的固定链接" href="#case-'+id+'" aria-label="定位到'+escapeHTML(caseData.title)+'">'+icon('M10 13a4 4 0 0 0 6 0l3.5-3.5a4.3 4.3 0 0 0-6-6L11 6M14 11a4 4 0 0 0-6 0l-3.5 3.5a4.3 4.3 0 0 0 6 6L13 18')+'</a></div><h3><button class="fold case-title">'+chevron+escapeHTML(caseData.title)+'</button></h3><p class="desc">'+escapeHTML(note)+'</p><a class="compose" href="./studio.html?case='+id+'" aria-label="用'+escapeHTML(caseData.title)+'创建组合">'+icon('M12 5v14M5 12h14')+'创建组合</a></div></th>'
      +cell('参考原片与链接','media ref')+cell('复刻成果','media output')
      +'<td class="skillcell"><div class="skill"><span class="mobile">Skill</span>'+link(skill||'暂无 Skill',caseData.skillUrl||(skill?url(seq+'-'+skill+'.md'):''),'skill-name')+'<div class="hint">'+escapeHTML(action)+'</div>'+(extraLinks?'<div class="ext">'+extraLinks+'</div>':'')+'</div></td>'
@@ -461,6 +461,11 @@ function showEdition(row,c,path){
  row.dataset.version=path;
 }
 function setMedia(row,c,source,idx){
+ if(c.id===5&&source){
+   const wrap=$('.ref .viewer',row);
+   wrap.innerHTML='<a href="./assets/outdoor-courtyard/"><img src="./assets/outdoor-courtyard/02-product-hero.jpg" alt="海外水泥庭院产品外观概念" style="width:100%;max-height:390px;object-fit:contain;border-radius:10px;background:#17212b"></a><div class="meta"><a href="./assets/outdoor-courtyard/">新版参考图与素材库</a> · '+link('原参考',c.ref[0]?.[1],'origin')+'</div>';
+   return;
+ }
  const wrap=$(source?'.ref .viewer':'.output .viewer',row),list=source?c.ref:c.out;
  if(!source)$('.markList',row).replaceChildren();
  if(!list[idx]){

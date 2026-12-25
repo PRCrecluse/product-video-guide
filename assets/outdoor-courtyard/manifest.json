@@ -1,0 +1,18 @@
+{
+  "theme": "海外水泥庭院 · 产品视觉概念",
+  "status": "concept-pending-product-confirmation",
+  "reference": {
+    "site": "https://zaptural.com/",
+    "image": "https://zaptural.com/assets/zaptural-v2/products/zt-th/th4000-front.webp",
+    "description": "以站内 TH 系列黑色金属散热外壳、红色点缀和屏幕为视觉参考。生成图仅供概念讨论，未验证型号结构。",
+    "limitation": "站内参考为逆变器，未证实为带内置电池的便携电源。实际产品型号与供电连接方式待确认。"
+  },
+  "assets": [
+    {"file": "01-courtyard-clean.jpg", "role": "background", "description": "开阔住宅水泥庭院，空桌底图"},
+    {"file": "02-product-hero.jpg", "role": "hero", "description": "无品牌金属机身陈列概念"},
+    {"file": "03-hands-placement.jpg", "role": "handling", "description": "双手摆放产品概念"},
+    {"file": "04-lantern-dusk.jpg", "role": "atmosphere", "description": "蓝调庭院与独立营灯，未展示供电连接"}
+  ],
+  "preview": {"file": "visual-preview.mp4", "duration_seconds": 12, "method": "静态生成图镜头推近与剪辑，无实拍动作，无音轨"},
+  "constraints": ["不展示品牌或标签", "不设计或展示未经确认的包装", "不虚构电池、接口与营灯供电连接", "真实开箱镜头待产品和包装资料确认"]
+}
