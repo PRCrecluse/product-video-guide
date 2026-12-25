@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>短剧工作台 · 产品视频库</title>
+<link rel="stylesheet" href="drama/studio.css">
+<script type="module" src="drama/app.js"></script>
+</head>
+<body>
+<header><div class="frame">
+<h1><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18v9q0 2-2 2H5q-2 0-2-2zM3 10 2 5l18-3 1 5zM7 4l4 4m2-5 4 4"/></svg>短剧工作台</h1>
+<nav><a href="./">视频库</a><a href="./studio.html">元素组合工作台</a><button id="files">↓ 下载资料</button></nav>
+</div></header>
+<main class="frame">
+<div class="series"><strong>爸爸，你挡住电影了！</strong><span>圣诞季 · 全 6 集</span>
+<div class="tabs" id="tabs"></div></div>
+<div class="workspace"><aside id="list"></aside><article id="detail" aria-live="polite">正在读取剧本与角色资料…</article><aside id="related"></aside></div>
+</main>
+<dialog id="preview"><form method="dialog"><button aria-label="关闭">×</button></form><div></div></dialog>
+<dialog id="downloads"><form method="dialog"><button aria-label="关闭">×</button></form>
+<h2>剧组资料</h2>
+<a download href="drama/Zaptural-Characters-v1.zip">角色原图与试戏 · ZIP <span>14.8 MB ↓</span></a>
+<a download href="drama/角色设定与试戏.md">角色设定与试戏 <span>Markdown ↓</span></a>
+<a download href="drama/系列提案.md">系列提案与人物线 <span>Markdown ↓</span></a>
+<a download href="drama/圣诞季剧本.md">六集完整剧本 <span>Markdown ↓</span></a>
+<button id="notes">导出本机制作笔记 <span>Markdown ↓</span></button>
+</dialog>
+<div id="toast" role="status"></div>
+</body></html>
